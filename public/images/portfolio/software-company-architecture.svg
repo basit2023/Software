@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Website content architecture</title>
+  <description id="description">A diagram connecting typed content, repository functions, reusable templates, and statically generated pages.</description>
+  <rect width="1600" height="1000" fill="#08111f"/>
+  <text x="120" y="145" fill="#ffffff" font-family="Arial, sans-serif" font-size="52" font-weight="700">Scalable content architecture</text>
+  <text x="120" y="205" fill="#94a3b8" font-family="Arial, sans-serif" font-size="24">Structured data moves through one predictable publishing path.</text>
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(120 330)">
+      <rect width="300" height="250" rx="24" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+      <rect x="30" y="34" width="100" height="28" rx="14" fill="#1d4ed8"/>
+      <text x="30" y="110" fill="#ffffff" font-size="30" font-weight="700">Typed content</text>
+      <text x="30" y="155" fill="#94a3b8" font-size="20">Projects</text>
+      <text x="30" y="190" fill="#94a3b8" font-size="20">Services</text>
+      <text x="30" y="225" fill="#94a3b8" font-size="20">Company config</text>
+    </g>
+    <path d="M450 455h125" stroke="#60a5fa" stroke-width="5"/>
+    <path d="m558 439 20 16-20 16" fill="none" stroke="#60a5fa" stroke-width="5"/>
+    <g transform="translate(610 330)">
+      <rect width="380" height="250" rx="24" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+      <rect x="30" y="34" width="100" height="28" rx="14" fill="#1d4ed8"/>
+      <text x="30" y="110" fill="#ffffff" font-size="30" font-weight="700">Repository layer</text>
+      <text x="30" y="155" fill="#94a3b8" font-size="20">Local data today</text>
+      <text x="30" y="190" fill="#94a3b8" font-size="20">CMS or database later</text>
+      <text x="30" y="225" fill="#94a3b8" font-size="20">Stable component contract</text>
+    </g>
+    <path d="M1020 455h125" stroke="#60a5fa" stroke-width="5"/>
+    <path d="m1128 439 20 16-20 16" fill="none" stroke="#60a5fa" stroke-width="5"/>
+    <g transform="translate(1180 330)">
+      <rect width="300" height="250" rx="24" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+      <rect x="30" y="34" width="100" height="28" rx="14" fill="#1d4ed8"/>
+      <text x="30" y="110" fill="#ffffff" font-size="30" font-weight="700">Page templates</text>
+      <text x="30" y="155" fill="#94a3b8" font-size="20">Listing pages</text>
+      <text x="30" y="190" fill="#94a3b8" font-size="20">Detail pages</text>
+      <text x="30" y="225" fill="#94a3b8" font-size="20">Metadata and schema</text>
+    </g>
+    <path d="M800 610v115" stroke="#60a5fa" stroke-width="5"/>
+    <path d="m784 708 16 20 16-20" fill="none" stroke="#60a5fa" stroke-width="5"/>
+    <rect x="470" y="760" width="660" height="120" rx="24" fill="#172554" stroke="#3b82f6" stroke-width="3"/>
+    <text x="800" y="815" fill="#ffffff" text-anchor="middle" font-size="30" font-weight="700">Statically generated, crawlable pages</text>
+    <text x="800" y="852" fill="#93c5fd" text-anchor="middle" font-size="20">Fast delivery • predictable URLs • content ownership</text>
+  </g>
+</svg>
