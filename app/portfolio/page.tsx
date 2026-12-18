@@ -6,9 +6,9 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { createPageMetadata } from "@/lib/page-metadata";
 
-const title = "Software Project Portfolio";
+const title = "Our Work - CRM, HRM, Web & Mobile App Projects";
 const description =
-  "Explore software project case studies with documented requirements, solutions, features, technology choices, challenges, and verified results when available.";
+  "Projects built by Codevera: a sales CRM with lead distribution, an HRM system, a news website, a job portal, a file converter, mobile apps and WordPress websites.";
 const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Portfolio" }] as const;
 
 export const metadata: Metadata = createPageMetadata({
@@ -23,14 +23,14 @@ export default async function PortfolioPage() {
   return (
     <main id="main-content">
       <PageStructuredData breadcrumbs={breadcrumbs} description={description} path="/portfolio" title={title} />
-      <section className="bg-ink-950 py-16 text-white sm:py-20 lg:py-24">
+      <section className="border-b border-ink-200 bg-ink-50 py-16 sm:py-20 lg:py-24 text-ink-950">
         <Container>
-          <Breadcrumbs inverse items={breadcrumbs} />
+          <Breadcrumbs items={breadcrumbs} />
           <div className="mt-8 max-w-4xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-300">Portfolio</p>
-            <Heading className="mt-5" level={1} size="xl">Software projects documented with real context</Heading>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-300 sm:text-xl">
-              Each case study explains the problem, requirements, solution, technology, and delivery process. Client identities and results appear only when they are publishable and verified.
+            <p className="text-sm font-medium text-brand-600">Portfolio</p>
+            <Heading className="mt-5" level={1} size="xl">Software we&rsquo;ve built for real businesses</Heading>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-600 sm:text-xl">
+              CRMs, HR systems, portals, websites and mobile apps. Most of our clients prefer to stay private, so names are withheld under NDA, but we are happy to walk you through the work on a call.
             </p>
           </div>
         </Container>
@@ -46,8 +46,8 @@ export default async function PortfolioPage() {
             </div>
           ) : (
             <div className="rounded-card border border-dashed border-ink-300 p-8">
-              <Heading level={2} size="md">No verified projects are published yet</Heading>
-              <p className="mt-3 text-ink-600">Projects will appear after their content and publication permissions are confirmed.</p>
+              <Heading level={2} size="md">Projects coming soon</Heading>
+              <p className="mt-3 text-ink-600">Ask us for examples of our work on a call.</p>
             </div>
           )}
         </Container>

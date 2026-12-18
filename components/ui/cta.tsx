@@ -27,7 +27,7 @@ export function CTA({
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             {eyebrow ? (
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-brand-300">
+              <p className="mb-3 text-sm font-medium text-brand-300">
                 {eyebrow}
               </p>
             ) : null}

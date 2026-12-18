@@ -77,12 +77,115 @@ async function deliverToWebhook(
   return true;
 }
 
-export async function deliverLead(lead: LeadRecord): Promise<void> {
-  // Durable storage is required before the visitor receives a success response.
-  await deliverToWebhook("storage", lead, true);
+const leadKindLabels: Record<LeadRecord["kind"], string> = {
+  contact: "Contact form",
+  quick: "Website chat",
+  quote: "Quote request",
+};
 
-  // Notification and CRM delivery are optional extension points. A stored lead
-  // remains successful even if a secondary integration is temporarily unavailable.
+const fieldLabels: Record<string, string> = {
+  projectDescription: "Project description",
+  projectType: "Project type",
+  referralSource: "Heard about us via",
+  page: "Sent from page",
+  ndaRequested: "NDA requested",
+};
+
+function labelFor(field: string): string {
+  return fieldLabels[field] ?? field.charAt(0).toUpperCase() + field.slice(1);
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function emailConfigured(): boolean {
+  return Boolean(process.env.RESEND_API_KEY?.trim() && process.env.LEAD_EMAIL_TO?.trim());
+}
+
+/**
+ * Sends the lead to the team inbox through Resend (https://resend.com).
+ * Needs RESEND_API_KEY and LEAD_EMAIL_TO; LEAD_EMAIL_FROM must use a domain
+ * verified in Resend (for example "Codevera Website <leads@codevera.net>").
+ */
+async function deliverByEmail(lead: LeadRecord): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const to = process.env.LEAD_EMAIL_TO?.split(",").map((v) => v.trim()).filter(Boolean);
+  if (!apiKey || !to?.length) return false;
+
+  const from = process.env.LEAD_EMAIL_FROM?.trim() || "Website Leads <onboarding@resend.dev>";
+  const entries = Object.entries(lead.data).filter(([, value]) => Boolean(value));
+  const name = "name" in lead.data ? lead.data.name : "Website visitor";
+  const subject = `New ${leadKindLabels[lead.kind].toLowerCase()} from ${name}`;
+
+  const text = [
+    `${leadKindLabels[lead.kind]} received ${lead.submittedAt}`,
+    "",
+    ...entries.map(([key, value]) => `${labelFor(key)}: ${value}`),
+    "",
+    `Reference: ${lead.id}`,
+  ].join("\n");
+
+  const rows = entries
+    .map(
+      ([key, value]) =>
+        `<tr><td style="padding:6px 12px 6px 0;color:#64748b;vertical-align:top;white-space:nowrap">${escapeHtml(labelFor(key))}</td><td style="padding:6px 0;color:#0f172a;white-space:pre-wrap">${escapeHtml(String(value))}</td></tr>`,
+    )
+    .join("");
+  const html = `<div style="font-family:Arial,sans-serif;font-size:14px"><h2 style="margin:0 0 12px">${escapeHtml(subject)}</h2><table>${rows}</table><p style="color:#94a3b8;font-size:12px">Reference ${lead.id} &middot; reply to this email to answer the client directly.</p></div>`;
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to,
+      subject,
+      text,
+      html,
+      reply_to: "email" in lead.data ? lead.data.email : undefined,
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+
+  if (!response.ok) {
+    throw new Error("Email delivery rejected the lead.");
+  }
+
+  return true;
+}
+
+export async function deliverLead(lead: LeadRecord): Promise<void> {
+  const storageConfigured = Boolean(integrationConfig("storage").url);
+
+  if (!storageConfigured && !emailConfigured()) {
+    throw new LeadStorageUnavailableError();
+  }
+
+  // At least one durable channel (storage webhook or team inbox) must accept
+  // the lead before the visitor sees a success message.
+  const [stored, emailed] = await Promise.allSettled([
+    storageConfigured ? deliverToWebhook("storage", lead, true) : Promise.resolve(false),
+    deliverByEmail(lead),
+  ]);
+
+  const delivered =
+    (stored.status === "fulfilled" && stored.value) ||
+    (emailed.status === "fulfilled" && emailed.value);
+
+  if (!delivered) {
+    throw new Error("No delivery channel accepted the lead.");
+  }
+
+  // Notification and CRM delivery are optional extension points.
   await Promise.allSettled([
     deliverToWebhook("notification", lead, false),
     deliverToWebhook("crm", lead, false),

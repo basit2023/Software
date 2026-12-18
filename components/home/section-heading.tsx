@@ -1,4 +1,4 @@
-import { Badge, Heading } from "@/components/ui";
+import { Heading } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = Readonly<{
@@ -18,8 +18,15 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
-      <Badge variant={inverse ? "outline" : "brand"}>{eyebrow}</Badge>
-      <Heading className="mt-5" level={2} size="lg">
+      <p
+        className={cn(
+          "text-sm font-medium",
+          inverse ? "text-brand-300" : "text-brand-600",
+        )}
+      >
+        {eyebrow}
+      </p>
+      <Heading className="mt-3" level={2} size="lg">
         {title}
       </Heading>
       {description ? (

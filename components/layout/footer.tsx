@@ -47,7 +47,8 @@ type ContactItemProps = Readonly<{
 }>;
 
 function ContactItem({ label, value, href, external = false, conversionEvent }: ContactItemProps) {
-  const displayValue = value ?? "Not configured";
+  if (!value) return null;
+  const displayValue = value;
   const resolvedHref = href ?? "/contact";
 
   return (
@@ -57,7 +58,6 @@ function ContactItem({ label, value, href, external = false, conversionEvent }: 
       </span>
       {resolvedHref.startsWith("/") ? (
         <Link
-          aria-label={value ? undefined : `${label} not configured; open contact page`}
           className={`${linkClasses} mt-1 inline-block`}
           data-conversion-event={value ? conversionEvent : undefined}
           href={resolvedHref}
@@ -86,18 +86,7 @@ type SocialItem = Readonly<{
 }>;
 
 function SocialLink({ label, href, icon }: SocialItem) {
-  if (!href) {
-    return (
-      <span
-        aria-label={`${label} profile not configured`}
-        className="grid size-10 cursor-not-allowed place-items-center rounded-lg border border-ink-800 text-ink-600"
-        role="img"
-        title={`${label} profile not configured`}
-      >
-        {icon}
-      </span>
-    );
-  }
+  if (!href) return null;
 
   return (
     <a
@@ -144,8 +133,7 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-4 lg:pr-12">
             <Logo tone="dark" />
             <p className="mt-5 max-w-sm text-sm leading-6 text-ink-300">
-              {companyConfig.description ??
-                "Approved company description has not been configured yet."}
+              {companyConfig.description}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {socialItems.map((item) => (
@@ -196,6 +184,12 @@ export function Footer() {
                   href={contact.mapsHref}
                   label="Location"
                   value={contact.location}
+                />
+                <ContactItem
+                  conversionEvent="request_quote_click"
+                  href="/quote"
+                  label="Start a project"
+                  value="Get a free quote →"
                 />
               </ul>
             </address>

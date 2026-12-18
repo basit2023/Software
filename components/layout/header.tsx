@@ -11,7 +11,7 @@ export function Header() {
         <div className="ml-auto flex items-center gap-4">
           <DesktopNavigation />
           <div className="hidden lg:block">
-            <Button conversionEvent="start_project_click" href="/quote">Start Your Project</Button>
+            <Button conversionEvent="start_project_click" href="/quote">Get a Free Quote</Button>
           </div>
           <MobileNavigation />
         </div>

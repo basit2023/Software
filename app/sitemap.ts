@@ -31,7 +31,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...articles.map((article) => `/blog/${article.slug}`),
   ];
 
+  const lastModified = new Date();
+
+  function priorityFor(path: string): number {
+    if (path === "/") return 1;
+    if (["/services", "/quote", "/contact", "/portfolio"].includes(path)) return 0.9;
+    if (path.startsWith("/services/")) return 0.8;
+    return 0.6;
+  }
+
   return paths.map((path) => ({
     url: new URL(path, `${companyConfig.siteUrl}/`).toString(),
+    lastModified,
+    changeFrequency: path === "/" || path === "/blog" ? "weekly" : "monthly",
+    priority: priorityFor(path),
   }));
 }

@@ -8,140 +8,141 @@ import type {
 
 export const developmentPhilosophy = [
   {
-    title: "Understand the decision first",
+    title: "Honest advice",
     description:
-      "Business goals, users, constraints, and unknowns should be visible before a technical solution is selected.",
+      "If something is not worth building, or there is a cheaper way, we will tell you, even if it means a smaller project for us.",
   },
   {
-    title: "Keep the system understandable",
+    title: "Simple to use",
     description:
-      "Clear boundaries, typed code, reusable components, and useful documentation reduce avoidable maintenance friction.",
+      "Your staff and customers should understand the software without training. We design every screen with that in mind.",
   },
   {
-    title: "Design for real use",
+    title: "Built to last",
     description:
-      "Accessibility, content hierarchy, responsive behavior, and failure states belong in product decisions from the beginning.",
+      "Clean, documented code that another developer can pick up, so your software stays easy and affordable to improve.",
   },
   {
-    title: "Validate before claiming",
+    title: "You stay in control",
     description:
-      "Performance, outcomes, and project results should be measured and supported before they are published.",
+      "Weekly demos, a shared task board and full ownership of your code, servers and accounts from day one.",
   },
 ] as const satisfies readonly ContentCard[];
 
 export const processSteps = [
   {
-    title: "Discovery",
+    title: "Free discovery call",
     description:
-      "Clarify the business goal, intended users, constraints, stakeholders, and the decisions the product needs to support.",
-    deliverable: "Shared problem statement and discovery notes",
+      "We talk about your business, your users and what you want to achieve. No technical knowledge needed.",
+    deliverable: "A clear picture of the goal and must-have features",
   },
   {
-    title: "Requirements",
+    title: "Scope & estimate",
     description:
-      "Translate the discovery context into essential workflows, functional needs, quality requirements, and acceptance criteria.",
-    deliverable: "Prioritized and reviewable requirements",
+      "We turn the conversation into a written list of features, suggest the right technology and estimate time and cost.",
+    deliverable: "Written proposal with timeline and price",
   },
   {
     title: "Planning",
     description:
-      "Define scope, technical approach, dependencies, delivery stages, responsibilities, risks, and review points.",
-    deliverable: "Delivery plan with assumptions and milestones",
+      "We agree milestones, priorities and who does what, so everyone knows what is coming and when.",
+    deliverable: "Project plan with milestones",
   },
   {
     title: "Design",
     description:
-      "Shape information architecture, user flows, interface states, responsive behavior, and accessible interaction patterns.",
-    deliverable: "Validated flows and implementation-ready designs",
+      "Wireframes and screen designs you can click through and comment on before any code is written.",
+    deliverable: "Approved designs for web and mobile",
   },
   {
     title: "Development",
     description:
-      "Build the agreed scope in manageable increments, keeping implementation decisions visible and changes reviewable.",
-    deliverable: "Working increments of the product",
+      "We build in short sprints and show you working software every week, so you can give feedback early.",
+    deliverable: "Weekly demos of working features",
   },
   {
     title: "Testing",
     description:
-      "Check expected behavior, edge cases, accessibility, responsive layouts, integration points, and release-critical quality.",
-    deliverable: "Test evidence and resolved release blockers",
+      "Every feature is tested on real phones and browsers, including the unusual cases users always find.",
+    deliverable: "Tested, bug-fixed release",
   },
   {
-    title: "Deployment",
+    title: "Launch",
     description:
-      "Prepare production configuration, data and credential handling, monitoring, rollback considerations, and release ownership.",
-    deliverable: "Controlled production release and handover",
+      "We set up hosting, publish to the app stores if needed, and make sure launch day goes smoothly.",
+    deliverable: "Your product, live",
   },
   {
-    title: "Maintenance",
+    title: "Support & growth",
     description:
-      "Agree how incidents, security updates, dependency changes, monitoring, and future improvements will be handled.",
-    deliverable: "Documented support and maintenance plan",
+      "We stay with you after launch for fixes, updates, security patches and new features as you grow.",
+    deliverable: "Ongoing support plan",
   },
 ] as const satisfies readonly ProcessStep[];
 
+// Review this list: keep only technologies the team can deliver in production.
 export const technologyCategories = [
   {
     category: "Frontend",
-    description: "Verified in this website foundation.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    description: "Fast, accessible, SEO-friendly interfaces for websites and web apps.",
+    technologies: ["React", "Next.js", "TypeScript", "Vue.js", "Angular", "Tailwind CSS", "HTML5 / CSS3"],
   },
   {
     category: "Backend",
-    description: "No additional backend technology has been confirmed for publication.",
-    technologies: [],
+    description: "Secure APIs, business logic, and integrations that scale with your users.",
+    technologies: ["Node.js", "NestJS", "Express", "Python", "Django", "FastAPI", "Laravel / PHP", ".NET", "GraphQL", "REST APIs"],
   },
   {
     category: "Mobile",
-    description: "No mobile technology has been confirmed for publication.",
-    technologies: [],
+    description: "Native-quality iOS and Android apps from one or two codebases.",
+    technologies: ["React Native", "Flutter", "Swift (iOS)", "Kotlin (Android)", "Expo", "Firebase"],
   },
   {
-    category: "Database",
-    description: "No database technology has been confirmed for publication.",
-    technologies: [],
+    category: "Databases",
+    description: "Reliable data storage, search, and caching chosen for each workload.",
+    technologies: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Supabase", "Elasticsearch"],
   },
   {
-    category: "Cloud",
-    description: "No cloud platform has been confirmed for publication.",
-    technologies: [],
+    category: "Cloud & DevOps",
+    description: "Automated deployments, monitoring, and infrastructure you can trust.",
+    technologies: ["AWS", "Google Cloud", "Microsoft Azure", "Vercel", "Docker", "Kubernetes", "GitHub Actions", "Terraform"],
   },
   {
-    category: "DevOps",
-    description: "No DevOps platform has been confirmed for publication.",
-    technologies: [],
+    category: "AI & Data",
+    description: "Practical AI features: chatbots, document processing, search, and automation.",
+    technologies: ["OpenAI", "Anthropic Claude", "Google Gemini", "LangChain", "RAG / vector search", "Python data stack"],
   },
   {
-    category: "AI",
-    description: "No AI platform or model has been confirmed for publication.",
-    technologies: [],
+    category: "eCommerce & CMS",
+    description: "Online stores and content platforms your team can manage without developers.",
+    technologies: ["Shopify", "WooCommerce", "WordPress", "Strapi", "Sanity", "Stripe", "PayPal"],
   },
   {
-    category: "Tools",
-    description: "Verified in this website foundation.",
-    technologies: ["ESLint"],
+    category: "Design & Quality",
+    description: "Product design, testing, and delivery tooling behind every release.",
+    technologies: ["Figma", "Jest", "Playwright", "Cypress", "Postman", "Jira", "Git / GitHub"],
   },
 ] as const satisfies readonly TechnologyCategory[];
 
 export const collaborationPrinciples = [
   {
-    title: "Named responsibility",
+    title: "One point of contact",
     description:
-      "Every engagement should make decision ownership, review responsibility, and escalation paths clear.",
+      "A dedicated project lead who knows your project and answers your questions quickly.",
   },
   {
-    title: "Direct communication",
+    title: "Plain language",
     description:
-      "Project communication should surface assumptions, risks, dependencies, and tradeoffs in language stakeholders can act on.",
+      "We explain options, risks and trade-offs without jargon, so you can make decisions with confidence.",
   },
   {
-    title: "Reviewable work",
+    title: "Small, visible steps",
     description:
-      "Small, visible increments make feedback more useful and reduce the cost of discovering a mismatch late.",
+      "Work is delivered in small pieces you can see and test, so surprises are caught early.",
   },
 ] as const satisfies readonly ContentCard[];
 
-// Publish profiles only after each person has approved their name, role, bio, and image.
+// Team section is hidden while this list is empty. Add real, approved profiles to show it.
 export const teamMembers: readonly TeamMember[] = [];
 
 // Add positions only after the role, location, engagement type, and application route are confirmed.

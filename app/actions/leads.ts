@@ -4,11 +4,15 @@ import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { deliverLead, LeadStorageUnavailableError } from "@/lib/leads/delivery";
 import { rateLimitLeadSubmission } from "@/lib/leads/rate-limit";
-import { validateContactLead, validateQuoteLead } from "@/lib/leads/validation";
+import {
+  validateContactLead,
+  validateQuickLead,
+  validateQuoteLead,
+} from "@/lib/leads/validation";
 import type { LeadFormState, LeadKind, LeadRecord } from "@/types/leads";
 
 const successMessage =
-  "Thank you. Your message was received and can now be reviewed.";
+  "Thank you! Your message has reached our team and we will get back to you shortly.";
 
 function formValues(formData: FormData): Record<string, unknown> {
   return Object.fromEntries(
@@ -51,7 +55,11 @@ async function submitLead(
   }
 
   const validation =
-    kind === "contact" ? validateContactLead(values) : validateQuoteLead(values);
+    kind === "contact"
+      ? validateContactLead(values)
+      : kind === "quick"
+        ? validateQuickLead(values)
+        : validateQuoteLead(values);
 
   if (!validation.success) {
     return {
@@ -90,14 +98,14 @@ async function submitLead(
       return {
         status: "error",
         message:
-          "Online submissions are not configured yet. Please use a published direct contact method instead.",
+          "Online messages are temporarily unavailable. Please reach us on WhatsApp or by email instead.",
       };
     }
 
     return {
       status: "error",
       message:
-        "Your message could not be delivered right now. Please try again later or use a published direct contact method.",
+        "Your message could not be delivered right now. Please try again shortly, or reach us on WhatsApp or by email.",
     };
   }
 }
@@ -107,6 +115,13 @@ export async function submitContactLead(
   formData: FormData,
 ): Promise<LeadFormState> {
   return submitLead("contact", formData);
+}
+
+export async function submitQuickLead(
+  _previousState: LeadFormState,
+  formData: FormData,
+): Promise<LeadFormState> {
+  return submitLead("quick", formData);
 }
 
 export async function submitQuoteLead(

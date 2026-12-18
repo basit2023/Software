@@ -28,7 +28,7 @@ export function createPageMetadata({
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "Software development services for web, mobile, and custom products",
+          alt: `${companyConfig.name} - ${companyConfig.tagline}`,
         },
       ],
       ...(companyConfig.name !== "Your Company"

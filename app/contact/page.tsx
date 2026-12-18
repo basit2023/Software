@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InteriorPageHero } from "@/components/company/interior-page-hero";
+import { NextStepsSection } from "@/components/home/next-steps-section";
 import { ContactForm } from "@/components/forms/lead-forms";
 import { Button, Container, Heading, Section } from "@/components/ui";
 import { companyConfig } from "@/config/company";
@@ -8,9 +9,9 @@ import { createPageMetadata } from "@/lib/page-metadata";
 import type { ConversionEvent } from "@/types/analytics";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Contact Our Software Development Team",
+  title: "Contact Us - Talk to a Software Development Expert",
   description:
-    "Contact the company about a software project, partnership, support question, or general inquiry using verified direct details or the secure contact form.",
+    "Contact Codevera about your website, mobile app or custom software project. Message us on WhatsApp, email, or the contact form and get a reply within 24 hours.",
   path: "/contact",
 });
 
@@ -29,6 +30,8 @@ function ContactMethod({
   external = false,
   conversionEvent,
 }: ContactMethodProps) {
+  if (!value) return null;
+
   return (
     <div className="rounded-card border border-ink-200 bg-white p-5 shadow-card">
       <dt className="text-xs font-bold uppercase tracking-[0.12em] text-ink-500">
@@ -51,10 +54,8 @@ function ContactMethod({
               {value}
             </a>
           )
-        ) : value ? (
-          <span>{value}</span>
         ) : (
-          <span className="font-medium text-ink-500">Not configured</span>
+          <span>{value}</span>
         )}
       </dd>
     </div>
@@ -67,7 +68,7 @@ export default function ContactPage() {
   return (
     <main id="main-content">
       <InteriorPageHero
-        description="Share a question or a clear starting point for your project. Verified direct contact details appear below when they are configured."
+        description={`Tell us about your idea, question or project. Our team replies ${companyConfig.responseTime}, usually with next steps and a rough estimate.`}
         eyebrow="Contact"
         path="/contact"
         schemaTitle="Contact Our Software Development Team"
@@ -78,14 +79,14 @@ export default function ContactPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <aside aria-labelledby="direct-contact-heading">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">
+              <p className="text-sm font-medium text-brand-700">
                 Direct contact
               </p>
               <Heading className="mt-4" id="direct-contact-heading" level={2} size="md">
-                Use a verified channel
+                Reach us instantly
               </Heading>
               <p className="mt-4 leading-7 text-ink-600">
-                Contact information is displayed only after it is supplied through the company configuration.
+                Prefer a quick chat? Message us on WhatsApp or email us directly. We reply {companyConfig.responseTime}.
               </p>
               <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
                 <ContactMethod
@@ -139,6 +140,7 @@ export default function ContactPage() {
           </div>
         </Container>
       </Section>
+      <NextStepsSection tone="muted" />
     </main>
   );
 }

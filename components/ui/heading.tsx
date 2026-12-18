@@ -13,8 +13,8 @@ export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
 const sizes: Record<HeadingSize, string> = {
   sm: "text-xl sm:text-2xl",
   md: "text-2xl sm:text-3xl",
-  lg: "text-3xl sm:text-4xl lg:text-5xl",
-  xl: "text-4xl sm:text-5xl lg:text-6xl",
+  lg: "text-3xl leading-[1.1] sm:text-4xl lg:text-[2.75rem]",
+  xl: "text-4xl leading-[1.05] sm:text-5xl lg:text-[4rem]",
 };
 
 export function Heading({
@@ -25,7 +25,7 @@ export function Heading({
 }: HeadingProps) {
   return createElement(`h${level}`, {
     className: cn(
-      "text-balance font-bold tracking-[-0.025em] text-current",
+      "text-balance font-display font-semibold tracking-[-0.03em] text-current",
       sizes[size],
       className,
     ),

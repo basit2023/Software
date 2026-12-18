@@ -5,16 +5,16 @@ export function TechnologyStrip() {
   return (
     <section aria-labelledby="trusted-stack" className="border-b border-ink-200 bg-white py-7">
       <Container>
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10">
           <h2
-            className="text-sm font-semibold uppercase tracking-[0.14em] text-ink-500"
+            className="shrink-0 text-sm font-medium text-ink-500"
             id="trusted-stack"
           >
-            Core technology stack
+            Technologies we use
           </h2>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3" role="list">
+          <ul className="flex flex-wrap gap-x-7 gap-y-3" role="list">
             {homeTechnologies.map((technology) => (
-              <li className="font-semibold text-ink-800" key={technology.name}>
+              <li className="font-semibold text-ink-800" key={technology.name} title={technology.purpose}>
                 {technology.name}
               </li>
             ))}

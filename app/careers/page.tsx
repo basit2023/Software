@@ -8,9 +8,9 @@ import { openPositions } from "@/data/company-content";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Software Development Careers",
+  title: "Careers - Join Our Software Team",
   description:
-    "View verified software development openings when available, or learn how to send a general careers inquiry without relying on fictional job listings.",
+    "Work with Codevera on real web, mobile and business software projects. See open roles or send us your CV for future opportunities.",
   path: "/careers",
 });
 
@@ -22,19 +22,18 @@ export default function CareersPage() {
   return (
     <main id="main-content">
       <InteriorPageHero
-        description="Open roles should be current, specific, and clear about the work and application path. Only confirmed opportunities will be listed here."
+        description="We are always happy to hear from developers, designers and testers who care about doing good work for real clients."
         eyebrow="Careers"
         path="/careers"
         schemaTitle="Software Development Careers"
-        title="Explore verified opportunities to work with the company"
+        title="Build real products with us"
       />
 
       <Section spacing="lg">
         <Container>
           <SectionHeading
-            description="Roles appear only after their title, engagement type, location, responsibilities, and application route are confirmed."
             eyebrow="Open positions"
-            title={openPositions.length > 0 ? "Current opportunities" : "No verified openings are published right now"}
+            title={openPositions.length > 0 ? "Current openings" : "No open roles right now"}
           />
 
           {openPositions.length > 0 ? (
@@ -51,9 +50,9 @@ export default function CareersPage() {
             </div>
           ) : (
             <div className="mt-10 rounded-card border border-dashed border-ink-300 bg-ink-50 p-8 sm:p-10">
-              <Heading level={3} size="md">Job listings awaiting confirmed vacancies</Heading>
+              <Heading level={3} size="md">We are not hiring for a specific role at the moment</Heading>
               <p className="mt-4 max-w-2xl leading-7 text-ink-600">
-                There are no approved positions to advertise. This page will not display evergreen or fictional vacancies simply to appear active.
+                But good people are always welcome. Send us your CV and portfolio and we will get in touch when a suitable role opens.
               </p>
             </div>
           )}
@@ -64,19 +63,19 @@ export default function CareersPage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
             <SectionHeading
-              eyebrow="General inquiry"
-              title="Interested in future opportunities?"
-              description="A concise introduction can be shared for future consideration. Sending an inquiry does not imply an active vacancy or guarantee a response."
+              eyebrow="Send your CV"
+              title="Interested in working with us?"
+              description="Tell us a little about yourself and the kind of work you enjoy."
             />
             <div className="rounded-card border border-ink-200 bg-white p-7 shadow-card">
-              <Heading level={3} size="sm">What to include</Heading>
+              <Heading level={3} size="sm">Please include</Heading>
               <ul className="mt-5 space-y-3 text-sm leading-6 text-ink-600">
-                <li>Your area of work and the type of role you are seeking</li>
-                <li>A portfolio, profile, or examples you are permitted to share</li>
-                <li>Your location, availability, and preferred working arrangement</li>
+                <li>Your role (for example developer, designer or QA) and experience</li>
+                <li>Your CV plus a portfolio, GitHub or examples of your work</li>
+                <li>Your location and availability (full-time, part-time or remote)</li>
               </ul>
               <Link className="mt-6 inline-flex font-semibold text-brand-700 hover:text-brand-800" href={careersContactHref}>
-                Send a general careers inquiry <span aria-hidden="true" className="ml-2">→</span>
+                Send your CV <span aria-hidden="true" className="ml-2">→</span>
               </Link>
             </div>
           </div>
@@ -84,9 +83,9 @@ export default function CareersPage() {
       </Section>
 
       <ContactCta
-        description="Use the general contact route for questions about future opportunities. Confirmed vacancies will be listed separately on this page."
-        eyebrow="Careers contact"
-        title="Keep the conversation factual and direct"
+        description="Looking to hire us for a project instead? We would love to hear about it."
+        eyebrow="Have a project?"
+        title="Work with us as a client"
       />
     </main>
   );

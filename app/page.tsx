@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { CaseStudiesSection } from "@/components/home/case-studies-section";
+import { CommitmentsBar } from "@/components/home/commitments-bar";
+import { EngagementModelsSection } from "@/components/home/engagement-models-section";
 import { FAQSection } from "@/components/home/faq-section";
 import { FinalCTA } from "@/components/home/final-cta";
 import { Hero } from "@/components/home/hero";
 import { IndustriesSection } from "@/components/home/industries-section";
+import { NextStepsSection } from "@/components/home/next-steps-section";
 import { PortfolioSection } from "@/components/home/portfolio-section";
 import { ProcessSection } from "@/components/home/process-section";
 import { ServicesSection } from "@/components/home/services-section";
@@ -12,31 +14,40 @@ import { TechnologiesSection } from "@/components/home/technologies-section";
 import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { WhyUsSection } from "@/components/home/why-us-section";
 import { SiteStructuredData } from "@/components/seo/site-structured-data";
+import { companyConfig } from "@/config/company";
 import { testimonials } from "@/data/home";
 import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = createPageMetadata({
-  title: "Software Development Company",
+const homeMetadata = createPageMetadata({
+  title: `${companyConfig.name} | ${companyConfig.tagline}`,
   description:
-    "Web, mobile, custom software, SaaS, AI, ERP, CRM, design, and cloud development services built around clear product goals.",
+    "Codevera is a software house building custom software, websites, mobile apps, SaaS, AI, ERP and CRM solutions. Get a free consultation and project quote.",
   path: "/",
 });
+
+// The home page uses the full brand title, without the "| Codevera" suffix.
+export const metadata: Metadata = {
+  ...homeMetadata,
+  title: { absolute: `${companyConfig.name} | ${companyConfig.tagline}` },
+};
 
 export default function Home() {
   return (
     <main id="main-content">
       <SiteStructuredData />
       <Hero />
+      <CommitmentsBar />
       <TechnologyStrip />
       <ServicesSection />
+      <EngagementModelsSection />
       <WhyUsSection />
       <PortfolioSection />
       <IndustriesSection />
-      <ProcessSection />
       <TechnologiesSection />
-      <CaseStudiesSection />
+      <ProcessSection />
       <TestimonialsSection testimonials={testimonials} />
       <FAQSection />
+      <NextStepsSection tone="muted" />
       <FinalCTA />
     </main>
   );

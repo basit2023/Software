@@ -6,7 +6,7 @@ export function FinalCTA() {
     <CTA
       actions={
         <>
-          <Button conversionEvent="start_project_click" href="/quote" size="lg">Start Your Project</Button>
+          <Button conversionEvent="start_project_click" href="/quote" size="lg">Get a Free Quote</Button>
           <Button href="/contact" size="lg" variant="inverseOutline">Contact Us</Button>
           {companyConfig.contact.whatsappHref ? (
             <Button
@@ -22,7 +22,7 @@ export function FinalCTA() {
           ) : null}
         </>
       }
-      description="Share the goal, users, and constraints behind your idea. The next step is to turn them into a clear, responsible project plan."
+      description={`Share your idea and we will reply ${companyConfig.responseTime} with next steps, a rough timeline and a cost estimate. No commitment required.`}
       eyebrow="Ready to start?"
       title="Let’s Build Your Project"
     />

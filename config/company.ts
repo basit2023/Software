@@ -1,3 +1,5 @@
+import { whatsappChatUrl } from "@/lib/whatsapp";
+
 function optionalValue(value: string | undefined): string | null {
   const normalized = value?.trim();
   return normalized ? normalized : null;
@@ -17,9 +19,10 @@ function optionalWebUrl(value: string | undefined): string | null {
   }
 }
 
-const configuredSiteUrl =
-  optionalValue(process.env.SITE_URL) ??
-  optionalValue(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+/** Production domain. Override with SITE_URL only for a different deployment. */
+export const defaultSiteUrl = "https://codevera.net";
+
+const configuredSiteUrl = optionalValue(process.env.SITE_URL) ?? defaultSiteUrl;
 
 function normalizeSiteUrl(value: string | null): string | null {
   if (!value) return null;
@@ -31,16 +34,29 @@ function normalizeSiteUrl(value: string | null): string | null {
   }
 }
 
+const whatsappNumber = optionalValue(process.env.COMPANY_WHATSAPP_NUMBER);
+
 export const companyConfig = {
-  name: optionalValue(process.env.COMPANY_NAME) ?? "Your Company",
-  description: optionalValue(process.env.COMPANY_DESCRIPTION),
+  name: optionalValue(process.env.COMPANY_NAME) ?? "Codevera",
+  tagline:
+    optionalValue(process.env.COMPANY_TAGLINE) ??
+    "Custom Software, Web & Mobile App Development",
+  description:
+    optionalValue(process.env.COMPANY_DESCRIPTION) ??
+    "Codevera is a software development company building custom web applications, mobile apps, SaaS products, AI solutions, and business systems for startups and growing businesses worldwide.",
+  /** Promise shown next to contact actions. Keep it to what the team can honour. */
+  responseTime:
+    optionalValue(process.env.COMPANY_RESPONSE_TIME) ?? "within 24 hours",
   mission: optionalValue(process.env.COMPANY_MISSION),
   siteUrl: normalizeSiteUrl(configuredSiteUrl),
   contact: {
     email: optionalValue(process.env.COMPANY_EMAIL),
     phoneDisplay: optionalValue(process.env.COMPANY_PHONE_DISPLAY),
     phoneHref: optionalValue(process.env.COMPANY_PHONE_HREF),
-    whatsappHref: optionalWebUrl(process.env.COMPANY_WHATSAPP_URL),
+    whatsappNumber,
+    whatsappHref:
+      optionalWebUrl(process.env.COMPANY_WHATSAPP_URL) ??
+      (whatsappNumber ? whatsappChatUrl(whatsappNumber) : null),
     location: optionalValue(process.env.COMPANY_LOCATION),
     mapsHref: optionalWebUrl(process.env.COMPANY_MAPS_URL),
     businessHours: optionalValue(process.env.COMPANY_BUSINESS_HOURS),
@@ -53,6 +69,12 @@ export const companyConfig = {
   },
 } as const;
 
+/**
+ * Search engines may index the site everywhere except Vercel preview builds,
+ * or when NO_INDEX=true is set (for staging copies).
+ */
 export const isSiteLaunchReady = Boolean(
-  companyConfig.siteUrl && companyConfig.name !== "Your Company",
+  companyConfig.siteUrl &&
+    process.env.VERCEL_ENV !== "preview" &&
+    process.env.NO_INDEX !== "true",
 );

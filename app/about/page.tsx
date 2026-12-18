@@ -1,59 +1,72 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ContactCta } from "@/components/company/contact-cta";
 import { ContentCardGrid } from "@/components/company/content-card-grid";
 import { InteriorPageHero } from "@/components/company/interior-page-hero";
 import { SectionHeading } from "@/components/home/section-heading";
-import { Badge, Container, Heading, Section } from "@/components/ui";
+import { Container, Section } from "@/components/ui";
 import { companyConfig } from "@/config/company";
-import { developmentPhilosophy, teamMembers, technologyCategories } from "@/data/company-content";
+import { developmentPhilosophy } from "@/data/company-content";
 import { services } from "@/data/services";
 import { createPageMetadata } from "@/lib/page-metadata";
+import office from "@/public/images/photos/office.jpg";
 
 export const metadata = createPageMetadata({
-  title: "About Our Software Development Company",
+  title: "About Us - Software Studio for Web, Mobile & Business Systems",
   description:
-    "Learn about the company, its working mission, software services, development philosophy, verified technology stack, and published team information.",
+    "Codevera is a software studio that builds CRMs, HR systems, web portals, websites and mobile apps for businesses. Learn how we work and what we stand for.",
   path: "/about",
 });
 
-const companyIntroduction =
-  companyConfig.description ??
-  `${companyConfig.name} is being established as a software development company focused on clear product decisions, maintainable implementation, and responsible delivery.`;
+const builtSoFar = [
+  { label: "Sales CRM with automatic lead distribution", href: "/portfolio/sales-crm-lead-distribution" },
+  { label: "HR management system (HRM)", href: "/portfolio/hrm-system" },
+  { label: "News & media website", href: "/portfolio/news-website" },
+  { label: "Job posting portal", href: "/portfolio/job-portal" },
+  { label: "Online file converter", href: "/portfolio/online-file-converter" },
+  { label: "Mobile apps for Android & iOS", href: "/services/mobile-app-development" },
+  { label: "WordPress websites & WooCommerce stores", href: "/portfolio/wordpress-websites" },
+] as const;
 
 export default function AboutPage() {
-  const verifiedTechnologies = technologyCategories.flatMap(
-    (category) => category.technologies,
-  );
-
   return (
     <main id="main-content">
       <InteriorPageHero
         breadcrumbLabel="About"
-        description={companyIntroduction}
+        description={companyConfig.description}
         eyebrow={`About ${companyConfig.name}`}
         path="/about"
-        schemaTitle="About Our Software Development Company"
-        title="Software delivery grounded in clarity and maintainability"
+        schemaTitle="About Codevera"
+        title="A small studio that builds software businesses run on"
       />
 
       <Section spacing="lg">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-            <SectionHeading eyebrow="Mission" title="Build useful software on a clear foundation" />
-            <div className="space-y-5 text-base leading-8 text-ink-600 sm:text-lg">
-              {companyConfig.mission ? (
-                <p>{companyConfig.mission}</p>
-              ) : (
-                <>
-                  <p>
-                    The working mission is to turn well-defined business needs into accessible,
-                    maintainable digital products without hiding important assumptions or tradeoffs.
-                  </p>
-                  <p className="rounded-lg border border-dashed border-ink-300 bg-ink-50 px-4 py-3 text-sm">
-                    Placeholder: replace this working statement with the approved company mission.
-                  </p>
-                </>
-              )}
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)] bg-ink-200">
+              <Image
+                alt="Bright open-plan office with desks and a green plant wall"
+                className="object-cover"
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                src={office}
+              />
+            </div>
+            <div>
+              <SectionHeading eyebrow="Our story" title="Built by developers who like solving real problems" />
+              <div className="mt-6 space-y-5 text-base leading-8 text-ink-600 sm:text-lg">
+                <p>
+                  {companyConfig.name} started with a simple idea: businesses deserve software that
+                  fits the way they work, not the other way round. We have built sales CRMs, HR
+                  systems, job and news portals, online tools, mobile apps and a long list of
+                  WordPress websites.
+                </p>
+                <p>
+                  {companyConfig.mission ??
+                    "We stay deliberately small and senior. You talk directly to the people designing and building your product, get honest advice on what to build first, and receive software you fully own."}
+                </p>
+              </div>
             </div>
           </div>
         </Container>
@@ -61,58 +74,21 @@ export default function AboutPage() {
 
       <Section spacing="lg" tone="muted">
         <Container>
-          <SectionHeading
-            description="The service architecture is organized around distinct product and operational needs."
-            eyebrow="Services"
-            title="Ways the company can support a software initiative"
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.slice(0, 6).map((service) => (
-              <Link
-                className="rounded-card border border-ink-200 bg-white p-6 shadow-card transition-colors hover:border-brand-300"
-                href={`/services/${service.slug}`}
-                key={service.slug}
-              >
-                <Heading level={3} size="sm">{service.name}</Heading>
-                <p className="mt-3 text-sm leading-6 text-ink-600">{service.summary}</p>
-                <span className="mt-5 inline-block text-sm font-semibold text-brand-700">
-                  Explore this service <span aria-hidden="true">→</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-          <Link className="mt-8 inline-flex font-semibold text-brand-700 hover:text-brand-800" href="/services">
-            View all software services <span aria-hidden="true" className="ml-2">→</span>
-          </Link>
-        </Container>
-      </Section>
-
-      <Section spacing="lg">
-        <Container>
-          <SectionHeading
-            description="These principles describe the standard this website and future delivery content are designed around."
-            eyebrow="Development philosophy"
-            title="Decisions that keep software useful over time"
-          />
-          <div className="mt-12">
-            <ContentCardGrid items={developmentPhilosophy} />
-          </div>
-        </Container>
-      </Section>
-
-      <Section spacing="lg" tone="dark">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <SectionHeading
-              description="Only tools directly verified in this project are named here. The full capability list should be expanded after company confirmation."
-              eyebrow="Verified technology"
-              inverse
-              title="A modern web foundation"
+              description="Client names stay private under NDA, but here is the kind of work we deliver."
+              eyebrow="What we've built"
+              title="Real systems, in daily use"
             />
-            <ul className="grid gap-3 sm:grid-cols-2" role="list">
-              {verifiedTechnologies.map((technology) => (
-                <li className="rounded-card border border-ink-800 bg-ink-900 p-5" key={technology}>
-                  <Badge variant="outline">{technology}</Badge>
+            <ul className="border-t border-ink-200" role="list">
+              {builtSoFar.map((item) => (
+                <li className="border-b border-ink-200" key={item.label}>
+                  <Link className="group flex items-center justify-between gap-6 py-4" href={item.href}>
+                    <span className="font-display text-lg font-semibold tracking-[-0.02em] text-ink-950 group-hover:text-brand-600">
+                      {item.label}
+                    </span>
+                    <span aria-hidden="true" className="text-ink-400 group-hover:text-brand-600">→</span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -122,29 +98,44 @@ export default function AboutPage() {
 
       <Section spacing="lg">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
-            <SectionHeading
-              description="Names, roles, biographies, and photographs will be published only after they are supplied and approved."
-              eyebrow="Team"
-              title={teamMembers.length > 0 ? "Meet the people behind the work" : "Team profiles awaiting verified information"}
-            />
-            <div className="rounded-card border border-dashed border-ink-300 bg-ink-50 p-7">
-              <p className="text-sm leading-6 text-ink-600">
-                No team profiles are currently published. This avoids presenting fictional people or unsupported staffing claims.
-              </p>
-              <Link className="mt-5 inline-flex font-semibold text-brand-700" href="/team">
-                View the team page <span aria-hidden="true" className="ml-2">→</span>
-              </Link>
-            </div>
+          <SectionHeading eyebrow="How we think" title="What you can expect from us" />
+          <div className="mt-12">
+            <ContentCardGrid items={developmentPhilosophy} />
           </div>
         </Container>
       </Section>
 
+      <Section className="border-t border-ink-200" spacing="lg">
+        <Container>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading eyebrow="Services" title="How we can help" />
+            <Link
+              className="shrink-0 rounded-md text-sm font-semibold text-ink-900 underline decoration-ink-300 underline-offset-4 hover:decoration-brand-500"
+              href="/services"
+            >
+              All services
+            </Link>
+          </div>
+          <ul className="mt-10 grid gap-x-10 border-t border-ink-200 md:grid-cols-2" role="list">
+            {services.slice(0, 6).map((service) => (
+              <li className="border-b border-ink-200" key={service.slug}>
+                <Link className="group block py-5" href={`/services/${service.slug}`}>
+                  <span className="block font-display text-lg font-semibold tracking-[-0.02em] text-ink-950 group-hover:text-brand-600">
+                    {service.name}
+                  </span>
+                  <span className="mt-1 block text-sm leading-6 text-ink-600">{service.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
       <ContactCta
-        description="Share the product goal, users, and constraints you already know. Discovery can address the remaining questions."
-        secondaryHref="/process"
-        secondaryLabel="View Our Process"
-        title="Discuss a software project with a clear starting point"
+        description="Tell us about your business and what you want to build. We will reply with honest advice and a free estimate."
+        secondaryHref="/portfolio"
+        secondaryLabel="See our work"
+        title="Let's talk about your project"
       />
     </main>
   );

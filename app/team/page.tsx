@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { ContactCta } from "@/components/company/contact-cta";
 import { ContentCardGrid } from "@/components/company/content-card-grid";
 import { InteriorPageHero } from "@/components/company/interior-page-hero";
@@ -20,6 +21,9 @@ export function generateMetadata(): Metadata {
 }
 
 export default function TeamPage() {
+  // Team section is hidden until real profiles are added to data/company-content.ts.
+  if (teamMembers.length === 0) notFound();
+
   return (
     <main id="main-content">
       <InteriorPageHero

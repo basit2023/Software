@@ -27,17 +27,17 @@ export function InteriorPageHero({
   return (
     <>
       <PageStructuredData breadcrumbs={breadcrumbs} description={description} path={path} title={schemaTitle} />
-      <header className="bg-ink-950 py-16 text-white sm:py-20 lg:py-24">
+      <header className="border-b border-ink-200 bg-ink-50 py-14 text-ink-950 sm:py-16 lg:py-20">
         <Container>
-          <Breadcrumbs inverse items={breadcrumbs} />
+          <Breadcrumbs items={breadcrumbs} />
           <div className="mt-8 max-w-4xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-300">
+          <p className="text-sm font-medium text-brand-600">
             {eyebrow}
           </p>
           <Heading className="mt-5" level={1} size="xl">
             {title}
           </Heading>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-300 sm:text-xl">
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-600">
             {description}
           </p>
           </div>

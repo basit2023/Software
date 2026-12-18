@@ -9,184 +9,184 @@ if (!service) {
 
 export const webDevelopmentPage: CompleteServicePageData = {
   service,
-  h1: "Web development for fast, accessible, and maintainable digital products",
-  metaTitle: "Web Development Services",
+  h1: "Websites and web apps that bring you customers",
+  metaTitle: "Website & Web App Development Company",
   canonicalPath: "/services/web-development",
   introduction: [
-    "A business website or web application has to do more than look current. It must help the right users understand an offer, complete important tasks, and trust the experience across devices.",
-    "A responsible web-development engagement connects content, user journeys, interface design, technical architecture, accessibility, performance, and future maintenance. The scope should reflect the product and its users rather than forcing every project into the same template.",
+    "Your website is often the first conversation a customer has with your business. It needs to load fast, look professional on every phone, explain clearly what you offer and make it easy to get in touch or buy.",
+    "We build everything from business websites and online stores to portals, dashboards and full web applications. Every project is designed around your customers, built for speed and search, and handed over so your team can update it without calling a developer.",
   ],
   problems: [
     {
-      title: "Slow or unstable experiences",
+      title: "Slow pages",
       description:
-        "Large assets, unnecessary client-side code, and poor loading behavior can make important content difficult to reach, especially on mobile connections.",
+        "Every extra second of loading time costs visitors, especially on mobile data. Many sites are slowed down by heavy images, themes and plugins.",
     },
     {
-      title: "Confusing navigation and content",
+      title: "Visitors don't know what to do next",
       description:
-        "Visitors struggle when page hierarchy, calls to action, terminology, and user journeys do not match the decisions they are trying to make.",
+        "Unclear menus, vague headlines and hidden contact buttons mean people leave without calling, messaging or buying.",
     },
     {
-      title: "Inaccessible interactions",
+      title: "Invisible on Google",
       description:
-        "Missing semantics, weak focus states, low contrast, and keyboard barriers prevent people from using the website reliably.",
+        "Without the right page structure, speed and content, your site won't show up when customers search for what you offer.",
     },
     {
-      title: "A codebase that resists change",
+      title: "Hard to update",
       description:
-        "Duplicated layouts, embedded content, and unclear component boundaries increase the cost and risk of every future update.",
+        "If every small change needs a developer, your website quickly becomes outdated, and fixing it gets more expensive over time.",
     },
   ],
   builds: [
     {
-      title: "Corporate and service websites",
+      title: "Business websites",
       description:
-        "Structured websites that explain an organization, its services, expertise, and routes to contact without relying on inflated claims.",
+        "Professional company and service websites that explain what you do and turn visitors into enquiries.",
+    },
+    {
+      title: "eCommerce stores",
+      description:
+        "Online shops with product catalogues, cart, checkout and payment gateways, on WooCommerce, Shopify or custom builds.",
     },
     {
       title: "Web applications",
       description:
-        "Task-focused interfaces for authenticated workflows, dashboards, portals, and operational tools.",
+        "Dashboards, booking systems, CRMs and internal tools that your team logs into every day.",
     },
     {
-      title: "SaaS product interfaces",
+      title: "Portals",
       description:
-        "Foundations for onboarding, accounts, product workflows, subscriptions, and ongoing feature delivery.",
+        "Job portals, news websites, customer and partner portals with accounts, search and admin panels.",
     },
     {
-      title: "Content-driven platforms",
+      title: "Online tools & SaaS",
       description:
-        "Maintainable publishing experiences for articles, resources, case studies, services, and structured marketing content.",
+        "Web tools such as file converters and calculators, and subscription products with sign-up and billing.",
     },
     {
-      title: "Customer and partner portals",
+      title: "Redesigns & speed fixes",
       description:
-        "Secure access to documents, requests, account information, workflows, and relevant status updates.",
-    },
-    {
-      title: "Existing-site modernization",
-      description:
-        "Focused work on architecture, accessibility, performance, responsive behavior, or maintainability after an initial technical review.",
+        "Modernise an existing site, make it faster and mobile-friendly, and fix what is stopping it from converting.",
     },
   ],
   included: [
     {
-      title: "Discovery and requirements",
+      title: "Planning",
       description:
-        "Clarify audiences, business goals, content responsibilities, essential journeys, integrations, constraints, and success criteria.",
+        "We agree the pages, features and goals of the site, and what you want visitors to do.",
     },
     {
-      title: "Information architecture",
+      title: "Design",
       description:
-        "Organize routes and content relationships so users and search engines can understand the site without duplicate or doorway pages.",
+        "A custom design for desktop and mobile, shown to you as a clickable preview before development.",
     },
     {
-      title: "Responsive UI implementation",
+      title: "Development",
       description:
-        "Build consistent components and layouts that adapt to small screens, large screens, keyboard input, and reduced-motion preferences.",
+        "Clean, fast code or a well-built WordPress site, depending on what suits your project best.",
     },
     {
-      title: "Content or CMS integration",
+      title: "Content management",
       description:
-        "Separate content from presentation and connect an appropriate publishing workflow when editorial control is required.",
+        "An easy admin panel so you can edit pages, blog posts and products yourself.",
     },
     {
-      title: "Quality and accessibility review",
+      title: "SEO & speed",
       description:
-        "Validate semantics, focus behavior, responsive layouts, key journeys, failure states, metadata, and production builds.",
+        "Page titles, descriptions, structured data, sitemaps and image optimisation set up properly from day one.",
     },
     {
-      title: "Deployment preparation",
+      title: "Launch & support",
       description:
-        "Configure environments, redirects, secure variables, monitoring expectations, and a controlled path to production.",
+        "Domain, hosting, SSL, analytics and contact forms set up, plus support after launch.",
     },
   ],
   technologies: [
     {
-      title: "Next.js",
+      title: "React & Next.js",
       description:
-        "Useful for server-rendered and statically generated experiences where performance, structured routing, and search visibility matter.",
+        "For fast, modern websites and web apps that load quickly and rank well in search.",
     },
     {
-      title: "React",
+      title: "Laravel / PHP",
       description:
-        "Supports composable interfaces and reusable interaction patterns for content sites and product experiences.",
+        "A proven choice for business applications, admin panels and portals.",
     },
     {
-      title: "TypeScript",
+      title: "Node.js",
       description:
-        "Adds type safety to component contracts, content models, integrations, and application behavior as a codebase grows.",
+        "For APIs, real-time features and backends that power web and mobile apps.",
+    },
+    {
+      title: "WordPress & WooCommerce",
+      description:
+        "Ideal for content-rich websites and online stores that owners manage themselves.",
     },
     {
       title: "Tailwind CSS",
       description:
-        "Provides a token-driven approach to responsive layout, spacing, color, and component consistency without a heavy UI runtime.",
+        "Consistent, responsive design that looks right on every screen size.",
     },
     {
-      title: "Content systems and APIs",
+      title: "Cloud hosting",
       description:
-        "Selected according to editorial workflow, data ownership, integration requirements, security, and maintenance expectations.",
-    },
-    {
-      title: "Hosting and delivery",
-      description:
-        "Chosen after rendering needs, traffic patterns, operational ownership, compliance, and deployment workflow are understood.",
+        "Vercel, AWS, DigitalOcean or managed WordPress hosting, chosen to fit your traffic and budget.",
     },
   ],
   businessReasons: [
     {
-      title: "Make the offer easier to understand",
+      title: "More enquiries and sales",
       description:
-        "Clear structure and content help prospective customers find the relevant service, evidence, and next step without unnecessary friction.",
+        "Clear messaging and visible calls to action, such as WhatsApp, call and quote buttons, turn more visitors into customers.",
     },
     {
-      title: "Support qualified enquiries",
+      title: "Found on Google",
       description:
-        "Purposeful calls to action and service-specific journeys can help visitors reach the right contact path with better context.",
+        "A fast, well-structured site gives you a strong base for ranking in search results over time.",
     },
     {
-      title: "Create an owned digital foundation",
+      title: "Credibility",
       description:
-        "A maintainable website gives the business a dependable place for its content, services, portfolio, and future organic-search work.",
+        "A professional site builds trust before a customer ever speaks to you.",
     },
     {
-      title: "Reduce future delivery friction",
+      title: "You own it",
       description:
-        "Reusable components and structured content make new pages and product changes safer than repeated one-off implementation.",
+        "Your domain, your code and your content, with no lock-in to us or to any single platform.",
     },
   ],
   portfolio: [],
   faqs: [
     {
-      question: "What should be prepared before requesting a web-development estimate?",
+      question: "How much does a website cost?",
       answer:
-        "Share the business goal, intended users, required pages or workflows, existing brand or content material, integrations, constraints, and any fixed launch dependency. Unknown details can be resolved during discovery.",
+        "It depends on the number of pages, features and design work. A business website costs much less than a custom web application. Send us your requirements and we will give you a clear, free estimate.",
     },
     {
-      question: "How long does a web-development project take?",
+      question: "How long does it take to build a website?",
       answer:
-        "A responsible timeline depends on scope, content readiness, design maturity, integrations, technical risk, feedback cycles, testing needs, and deployment requirements. It should be estimated after discovery rather than promised from a page count alone.",
+        "A business website usually takes 2–4 weeks once we have your content. Online stores and web applications take longer; your proposal includes a timeline with milestones.",
     },
     {
-      question: "Can an existing website be improved instead of rebuilt?",
+      question: "Should I use WordPress or a custom-built website?",
       answer:
-        "Yes, when the current architecture can support the required changes safely. A review of code quality, content structure, accessibility, performance, integrations, and hosting helps determine whether focused improvement or rebuilding is more appropriate.",
+        "WordPress is great for content-driven sites and online stores you want to manage yourself. A custom build is better for web applications, portals and sites that need maximum speed or unique features. We'll recommend what fits.",
     },
     {
-      question: "Will the website be manageable by non-developers?",
+      question: "Can you redesign my existing website?",
       answer:
-        "It can be, when the project includes a content model and editing workflow suited to the team. A CMS should be selected around roles, approvals, preview needs, structured fields, and publishing frequency.",
+        "Yes. We review your current site, keep what works, and redesign or rebuild the rest. We also make sure your existing Google rankings are protected during the move.",
     },
     {
-      question: "How are accessibility and SEO handled?",
+      question: "Will my website be SEO-friendly?",
       answer:
-        "They begin with semantic structure, readable content, keyboard support, responsive behavior, metadata, internal links, crawlable rendering, and performance. Neither should be treated as a plugin added after the site is complete.",
+        "Yes. Every site includes on-page SEO basics: clean URLs, page titles and descriptions, structured data, a sitemap, fast loading and mobile-friendly design.",
     },
     {
-      question: "What happens after the website is launched?",
+      question: "Do you provide support after launch?",
       answer:
-        "Production ownership should cover monitoring, backups where applicable, dependency and security updates, content responsibilities, issue response, analytics review, and an agreed process for future improvements.",
+        "Yes. We offer support and maintenance plans covering updates, backups, security, small changes and help whenever you need it.",
     },
   ],
 };

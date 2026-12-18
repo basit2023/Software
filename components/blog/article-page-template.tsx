@@ -28,17 +28,17 @@ export function ArticlePageTemplate({ article, relatedArticles }: ArticlePageTem
       <ArticleStructuredData article={article} />
       <main id="main-content">
         <article>
-          <header className="bg-ink-950 py-16 text-white sm:py-20 lg:py-24">
+          <header className="border-b border-ink-200 bg-ink-50 py-16 sm:py-20 lg:py-24 text-ink-950">
             <Container>
-              <Breadcrumbs inverse items={breadcrumbs} />
+              <Breadcrumbs items={breadcrumbs} />
               <div className="mt-10 grid items-end gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(22rem,0.8fr)] lg:gap-16">
                 <div>
                   <div className="flex flex-wrap gap-2">
                     {article.categories.map((category) => <Badge key={category} variant="outline">{category}</Badge>)}
                   </div>
                   <Heading className="mt-6" level={1} size="xl">{article.title}</Heading>
-                  <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-300 sm:text-xl">{article.excerpt}</p>
-                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-400">
+                  <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-600 sm:text-xl">{article.excerpt}</p>
+                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-500">
                     <span>By {article.author.name}{article.author.role ? `, ${article.author.role}` : ""}</span>
                     <span>Published <time dateTime={article.publishedAt}>{formatPublicationDate(article.publishedAt)}</time></span>
                     {article.updatedAt ? <span>Updated <time dateTime={article.updatedAt}>{formatPublicationDate(article.updatedAt)}</time></span> : null}
@@ -50,7 +50,7 @@ export function ArticlePageTemplate({ article, relatedArticles }: ArticlePageTem
                   preload
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   src={article.featuredImage.src}
-                  wrapperClassName="border border-ink-700 bg-ink-900"
+                  wrapperClassName="border border-ink-200 bg-white"
                 />
               </div>
             </Container>

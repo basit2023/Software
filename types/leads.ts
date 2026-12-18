@@ -1,4 +1,4 @@
-export type LeadKind = "contact" | "quote";
+export type LeadKind = "contact" | "quote" | "quick";
 
 export type ContactLeadInput = Readonly<{
   name: string;
@@ -6,6 +6,14 @@ export type ContactLeadInput = Readonly<{
   phone: string;
   subject: string;
   message: string;
+}>;
+
+export type QuickLeadInput = Readonly<{
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  page: string;
 }>;
 
 export type QuoteLeadInput = Readonly<{
@@ -20,9 +28,10 @@ export type QuoteLeadInput = Readonly<{
   timeline: string;
   projectDescription: string;
   referralSource: string;
+  ndaRequested: string;
 }>;
 
-export type LeadInput = ContactLeadInput | QuoteLeadInput;
+export type LeadInput = ContactLeadInput | QuoteLeadInput | QuickLeadInput;
 
 export type LeadRecord = Readonly<{
   id: string;

@@ -249,6 +249,14 @@ export function QuoteForm() {
         </div>
       </fieldset>
 
+      <label className="flex items-start gap-3 rounded-lg border border-ink-200 bg-ink-50 p-4 text-sm text-ink-700" htmlFor="ndaRequested">
+        <input className="mt-0.5 size-4 accent-brand-600" id="ndaRequested" name="ndaRequested" type="checkbox" value="yes" />
+        <span>
+          <span className="font-semibold text-ink-900">Sign an NDA first.</span>{" "}
+          We will send a non-disclosure agreement before discussing your project details. No obligation.
+        </span>
+      </label>
+
       <FormStatus state={state} />
       <Button conversionEvent="request_quote_click" disabled={pending} size="lg" type="submit">
         {pending ? "Submitting…" : "Request a Quote"}

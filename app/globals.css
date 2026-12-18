@@ -1,37 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif,
+    system-ui, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
-  --color-brand-950: #172554;
+  /* Codevera accent: warm vermilion. 600 is the button colour (AA on white). */
+  --color-brand-50: #fff4ee;
+  --color-brand-100: #ffe4d6;
+  --color-brand-200: #ffc6aa;
+  --color-brand-300: #fda07a;
+  --color-brand-400: #f7794a;
+  --color-brand-500: #ec5a24;
+  --color-brand-600: #c9441a;
+  --color-brand-700: #a53614;
+  --color-brand-800: #852d14;
+  --color-brand-900: #6c2814;
+  --color-brand-950: #3b1207;
 
-  --color-ink-50: #f8fafc;
-  --color-ink-100: #f1f5f9;
-  --color-ink-200: #e2e8f0;
-  --color-ink-300: #cbd5e1;
-  --color-ink-400: #94a3b8;
-  --color-ink-500: #64748b;
-  --color-ink-600: #475569;
-  --color-ink-700: #334155;
-  --color-ink-800: #1e293b;
-  --color-ink-900: #0f172a;
-  --color-ink-950: #08111f;
+  /* Warm neutrals instead of cool slate. */
+  --color-ink-50: #faf8f5;
+  --color-ink-100: #f3f0ea;
+  --color-ink-200: #e5e0d7;
+  --color-ink-300: #d0c9bd;
+  --color-ink-400: #a29b8f;
+  --color-ink-500: #767067;
+  --color-ink-600: #5a554e;
+  --color-ink-700: #433f3a;
+  --color-ink-800: #2c2926;
+  --color-ink-900: #1d1b19;
+  --color-ink-950: #151311;
 
   --radius-card: 1rem;
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04),
-    0 12px 32px rgb(15 23 42 / 0.06);
+  --radius-photo: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(29 27 25 / 0.04), 0 6px 18px rgb(29 27 25 / 0.04);
 
   --breakpoint-xs: 30rem;
   --breakpoint-sm: 40rem;
@@ -44,7 +48,7 @@
 :root {
   color-scheme: light;
   --page-background: #ffffff;
-  --page-foreground: #0f172a;
+  --page-foreground: #1d1b19;
 }
 
 * {
@@ -65,6 +69,12 @@ body {
   font-synthesis: none;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 a {

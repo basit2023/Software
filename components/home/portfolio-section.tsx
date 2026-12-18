@@ -6,16 +6,16 @@ import { SectionHeading } from "./section-heading";
 
 export async function PortfolioSection() {
   const projects = await getPublishedProjects();
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = projects.slice(0, 4);
 
   return (
     <Section id="portfolio" spacing="lg">
       <Container>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
-            description="Projects are documented with their requirements, delivery decisions, and verified evidence. Client identities and results remain optional."
-            eyebrow="Featured portfolio"
-            title="Work presented with context, not unsupported claims"
+            description="A few of the systems we have designed and built. Client names are kept private under NDA."
+            eyebrow="Our work"
+            title="Recent projects"
           />
           <Link className="text-sm font-semibold text-brand-700 hover:text-brand-800" href="/portfolio">
             View the complete portfolio →
@@ -34,8 +34,8 @@ export async function PortfolioSection() {
           </div>
         ) : (
           <div className="mt-10 rounded-card border border-dashed border-ink-300 p-7">
-            <Heading level={3} size="sm">No verified projects are published yet</Heading>
-            <p className="mt-3 text-sm text-ink-600">Projects will appear after their content and publication permissions are confirmed.</p>
+            <Heading level={3} size="sm">Projects coming soon</Heading>
+            <p className="mt-3 text-sm text-ink-600">Ask us for examples of our work on a call.</p>
           </div>
         )}
       </Container>

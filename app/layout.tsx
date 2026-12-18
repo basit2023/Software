@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { AnalyticsScripts } from "@/components/analytics/analytics-scripts";
+import { ContactWidget } from "@/components/contact/contact-widget";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { analyticsConfig } from "@/config/analytics";
@@ -13,17 +15,29 @@ export const metadata: Metadata = {
     ? { applicationName: companyConfig.name }
     : {}),
   title: {
-    default:
-      companyConfig.name === "Your Company"
-        ? "Software Development Company"
-        : companyConfig.name,
-    template:
-      companyConfig.name === "Your Company"
-        ? "%s"
-        : `%s | ${companyConfig.name}`,
+    default: `${companyConfig.name} | ${companyConfig.tagline}`,
+    template: `%s | ${companyConfig.name}`,
   },
-  description:
-    "Software development services for web, mobile, custom platforms, SaaS, AI, business systems, APIs, design, and cloud delivery.",
+  description: companyConfig.description,
+  keywords: [
+    "software house",
+    "software development company",
+    "custom software development",
+    "web development company",
+    "mobile app development",
+    "SaaS development",
+    "AI development",
+    "ERP development",
+    "CRM development",
+    "UI/UX design",
+    "hire developers",
+    companyConfig.name,
+  ],
+  authors: [{ name: companyConfig.name, url: companyConfig.siteUrl ?? undefined }],
+  creator: companyConfig.name,
+  publisher: companyConfig.name,
+  category: "technology",
+  formatDetection: { telephone: true, email: true, address: false },
   robots: {
     index: isSiteLaunchReady,
     follow: true,
@@ -46,7 +60,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Software development services for web, mobile, and custom products",
+        alt: `${companyConfig.name} - ${companyConfig.tagline}`,
       },
     ],
   },
@@ -59,6 +73,18 @@ export const metadata: Metadata = {
     : {}),
 };
 
+const bodyFont = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const headingFont = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   colorScheme: "light",
   themeColor: "#ffffff",
@@ -70,7 +96,7 @@ type RootLayoutProps = Readonly<{
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
+    <html className={`${bodyFont.variable} ${headingFont.variable}`} lang="en">
       <body>
         <a
           className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-ink-950 px-4 py-2 font-semibold text-white transition-transform focus:translate-y-0"
@@ -81,6 +107,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <Header />
         {children}
         <Footer />
+        <ContactWidget />
         <AnalyticsScripts />
       </body>
     </html>

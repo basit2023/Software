@@ -1,5 +1,6 @@
 import type {
   ContactLeadInput,
+  QuickLeadInput,
   LeadFieldErrors,
   QuoteLeadInput,
 } from "@/types/leads";
@@ -107,6 +108,32 @@ export function validateContactLead(
     : { success: true, data };
 }
 
+export function validateQuickLead(
+  values: Record<string, unknown>,
+): ValidationResult<QuickLeadInput> {
+  const data: QuickLeadInput = {
+    name: text(values.name),
+    email: text(values.email).toLowerCase(),
+    phone: text(values.phone),
+    message: multilineText(values.message),
+    page: text(values.page).slice(0, 200),
+  };
+  const errors: Record<string, string> = {};
+
+  required(errors, "name", data.name, "Name", 2);
+  required(errors, "email", data.email, "Email");
+  required(errors, "message", data.message, "Message", 5);
+  maximum(errors, "name", data.name, 100, "Name");
+  maximum(errors, "email", data.email, 254, "Email");
+  maximum(errors, "phone", data.phone, 25, "Phone");
+  maximum(errors, "message", data.message, 2000, "Message");
+  contactDetails(errors, data.email, [["phone", data.phone]]);
+
+  return Object.keys(errors).length > 0
+    ? { success: false, errors }
+    : { success: true, data };
+}
+
 export function validateQuoteLead(
   values: Record<string, unknown>,
 ): ValidationResult<QuoteLeadInput> {
@@ -122,6 +149,7 @@ export function validateQuoteLead(
     timeline: text(values.timeline),
     projectDescription: multilineText(values.projectDescription),
     referralSource: text(values.referralSource),
+    ndaRequested: values.ndaRequested === "yes" ? "Yes" : "",
   };
   const errors: Record<string, string> = {};
 

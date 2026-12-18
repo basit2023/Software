@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import { Container, Heading, Section } from "@/components/ui";
 import { frequentlyAskedQuestions } from "@/data/home";
 import { SectionHeading } from "./section-heading";
@@ -5,12 +6,23 @@ import { SectionHeading } from "./section-heading";
 export function FAQSection() {
   return (
     <Section id="faq" spacing="lg">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: frequentlyAskedQuestions.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        }}
+      />
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-20">
           <SectionHeading
-            description="Straightforward answers to the questions that shape an effective software engagement."
+            description="Straight answers about cost, timelines, ownership, and how we work. Have another question? Use the chat button."
             eyebrow="FAQ"
-            title="Questions to resolve before development begins"
+            title="Frequently asked questions"
           />
           <div className="divide-y divide-ink-200 border-y border-ink-200">
             {frequentlyAskedQuestions.map((item) => (

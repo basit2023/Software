@@ -18,6 +18,8 @@ declare global {
 const trackedEvents = new Set<ConversionEvent>([
   "contact_form_submit",
   "quote_form_submit",
+  "quick_message_submit",
+  "chat_widget_open",
   "whatsapp_click",
   "phone_click",
   "email_click",

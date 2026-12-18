@@ -20,7 +20,7 @@ export function ServiceListSection({
       <Container>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div className="max-w-xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">
+            <p className="text-sm font-medium text-brand-700">
               {eyebrow}
             </p>
             <Heading className="mt-4" level={2} size="lg">{title}</Heading>

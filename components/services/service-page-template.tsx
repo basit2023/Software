@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { RelatedProjects } from "@/components/portfolio/related-projects";
 import { Button, CTA, Container, Heading, Section } from "@/components/ui";
 import { developmentProcess } from "@/data/home";
 import type { ServicePageData } from "@/types/service";
@@ -21,12 +21,12 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         <Container>
           <div className="grid gap-6 lg:grid-cols-2">
             <article className="rounded-card border border-ink-200 p-6 sm:p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">The problem</p>
+              <p className="text-sm font-medium text-brand-700">The problem</p>
               <Heading className="mt-4" level={2} size="md">{service.problem.title}</Heading>
               <p className="mt-4 leading-7 text-ink-600">{service.problem.description}</p>
             </article>
             <article className="rounded-card border border-brand-200 bg-brand-50 p-6 sm:p-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">The solution</p>
+              <p className="text-sm font-medium text-brand-700">The solution</p>
               <Heading className="mt-4" level={2} size="md">{service.solution.title}</Heading>
               <p className="mt-4 leading-7 text-ink-700">{service.solution.description}</p>
             </article>
@@ -35,65 +35,52 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </Section>
 
       <ServiceListSection
-        description={`The ${service.name.toLowerCase()} engagement is structured around the work needed to define and deliver the solution responsibly.`}
-        eyebrow="Services included"
+        description="Everything you need, handled by one team from start to finish."
+        eyebrow="What&rsquo;s included"
         items={service.included}
-        title="What the engagement can include"
+        title="What you get"
         tone="muted"
       />
       <ServiceListSection
-        description="The final scope is defined during discovery; features are included because they support the product, not to inflate a checklist."
-        eyebrow="Core capabilities"
+        description="Typical features we build. Your exact list is agreed during the free discovery call."
+        eyebrow="Features"
         items={service.features}
-        title="Features planned around the use case"
+        title="Key features"
       />
       <ServiceListSection
-        description="Specific products and providers should be selected after requirements, constraints, ownership, and maintenance expectations are understood."
-        eyebrow="Technology approach"
+        description="Proven technology chosen to fit your project, budget and future plans."
+        eyebrow="Technology"
         items={service.technologies}
-        title="Technology choices follow the product"
+        title="Technologies we use"
         tone="muted"
       />
 
       <Section>
         <Container>
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">Process</p>
-            <Heading className="mt-4" level={2} size="lg">A reviewable delivery path</Heading>
+            <p className="text-sm font-medium text-brand-700">How it works</p>
+            <Heading className="mt-4" level={2} size="lg">Our process</Heading>
           </div>
-          <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="list">
+          <ol className="mt-10 grid gap-x-8 border-t border-ink-200 sm:grid-cols-2 lg:grid-cols-4" role="list">
             {developmentProcess.map((step, index) => (
-              <li className="rounded-card border border-ink-200 p-5" key={step.title}>
-                <span className="text-xs font-bold text-brand-700">{String(index + 1).padStart(2, "0")}</span>
-                <Heading className="mt-4" level={3} size="sm">{step.title}</Heading>
-                <p className="mt-2 text-sm leading-6 text-ink-600">{step.description}</p>
+              <li className="border-b border-ink-200 py-5" key={step.title}>
+                <span className="font-mono text-sm text-ink-400">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="mt-2 font-display text-lg font-semibold text-ink-950">{step.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-ink-600">{step.description}</p>
               </li>
             ))}
           </ol>
         </Container>
       </Section>
 
-      <Section tone="muted">
-        <Container>
-          <div className="rounded-card border border-dashed border-ink-300 bg-white p-7 sm:p-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">Portfolio</p>
-            <Heading className="mt-4" level={2} size="md">Verified project examples will appear here</Heading>
-            <p className="mt-4 max-w-2xl leading-7 text-ink-600">
-              No client names, project visuals, technologies, or results are attached to this service until disclosure and accuracy are confirmed.
-            </p>
-            <Link className="mt-6 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800" href="/portfolio">
-              Visit the portfolio overview →
-            </Link>
-          </div>
-        </Container>
-      </Section>
+      <RelatedProjects serviceSlug={service.slug} />
 
       <Section>
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-700">FAQ</p>
-              <Heading className="mt-4" level={2} size="lg">Questions about {service.name.toLowerCase()}</Heading>
+              <p className="text-sm font-medium text-brand-700">FAQ</p>
+              <Heading className="mt-4" level={2} size="lg">Common questions</Heading>
             </div>
             <div className="divide-y divide-ink-200 border-y border-ink-200">
               {service.faqs.map((faq) => (
@@ -111,10 +98,10 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       </Section>
 
       <CTA
-        actions={<Button conversionEvent="start_project_click" href="/quote" size="lg">Start Your Project</Button>}
-        description={`Share the goals and constraints behind your ${service.name.toLowerCase()} project so the next step can be defined clearly.`}
-        eyebrow="Start a conversation"
-        title={`Plan your ${service.name.toLowerCase()} project`}
+        actions={<Button conversionEvent="start_project_click" href="/quote" size="lg">Get a free quote</Button>}
+        description="Tell us what you need and we will reply with ideas, a timeline and a free estimate."
+        eyebrow="Ready when you are"
+        title={`Let's talk about your ${service.name.toLowerCase()} project`}
       />
       </main>
     </>

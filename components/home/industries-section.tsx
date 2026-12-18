@@ -7,18 +7,23 @@ export function IndustriesSection() {
     <Section id="industries" tone="muted">
       <Container>
         <SectionHeading
-          description="Industry-specific pages will be published only when the company can support them with verified experience and useful, distinct content."
+          description="We learn your business first, then build software around how your team and customers actually work."
           eyebrow="Industries"
-          title="Software shaped around the operating context"
+          title="Solutions for the industries we serve"
         />
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="list">
-          {industries.map((industry, index) => (
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
+          {industries.map((industry) => (
             <li key={industry.name}>
-              <article className="flex min-h-24 items-center rounded-card border border-ink-200 bg-white px-6 py-5 shadow-sm">
-                <span className="mr-5 text-xs font-bold text-brand-600">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <Heading level={3} size="sm">{industry.name}</Heading>
+              <article className="h-full rounded-card border border-ink-200 bg-white p-6">
+                <Heading className="!text-lg" level={3} size="sm">{industry.name}</Heading>
+                <ul className="mt-4 space-y-2 text-sm text-ink-600" role="list">
+                  {industry.examples.map((example) => (
+                    <li className="flex gap-2" key={example}>
+                      <span aria-hidden="true" className="text-brand-600">•</span>
+                      {example}
+                    </li>
+                  ))}
+                </ul>
               </article>
             </li>
           ))}
