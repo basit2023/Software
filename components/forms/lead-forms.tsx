@@ -11,6 +11,7 @@ import {
   timelineOptions,
 } from "@/data/lead-forms";
 import { trackConversion } from "@/lib/client-analytics";
+import { HONEYPOT_FIELD } from "@/lib/leads/honeypot";
 import type { LeadFormState, LeadKind } from "@/types/leads";
 
 const initialState: LeadFormState = { status: "idle", message: "" };
@@ -77,8 +78,8 @@ function SelectField({ id, label, options, error, required = false }: SelectFiel
 function SpamFields() {
   return (
     <div aria-hidden="true" className="absolute -left-[10000px] top-auto size-px overflow-hidden">
-      <label htmlFor="website">Leave this field empty</label>
-      <input autoComplete="off" id="website" name="website" tabIndex={-1} type="text" />
+      <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
+      <input autoComplete="off" data-1p-ignore data-lpignore="true" id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} tabIndex={-1} type="text" />
       {/* Filled in the browser on submit; see useLeadFormState. */}
       <input defaultValue="" name="startedAt" type="hidden" />
     </div>
