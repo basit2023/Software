@@ -13,7 +13,7 @@ export const webDevelopmentPage: CompleteServicePageData = {
   metaTitle: "Website & Web App Development Company",
   canonicalPath: "/services/web-development",
   introduction: [
-    "Your website is often the first conversation a customer has with your business. It needs to load fast, look professional on every phone, explain clearly what you offer and make it easy to get in touch or buy.",
+    "For many customers, your website is the first thing they see of your business. It needs to load fast, look professional on every phone, explain clearly what you offer and make it easy to get in touch or buy.",
     "We build everything from business websites and online stores to portals, dashboards and full web applications. Every project is designed around your customers, built for speed and search, and handed over so your team can update it without calling a developer.",
   ],
   problems: [

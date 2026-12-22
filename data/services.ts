@@ -93,7 +93,7 @@ export const services: readonly ServicePageData[] = [
         "Founders often build too many features before real customers try the product, or launch on foundations that cannot handle billing, teams and growth.",
     },
     solution: {
-      title: "Launch lean, then grow on solid ground",
+      title: "Launch small, then grow",
       description:
         "We help you choose the smallest version worth launching, build it with subscriptions, accounts and security done properly, and keep improving it as customers sign up.",
     },
@@ -114,7 +114,7 @@ export const services: readonly ServicePageData[] = [
     seoDescription:
       "AI development by Codevera: AI chatbots, document and data extraction, smart search, content generation and workflow automation using OpenAI, Claude and Gemini.",
     problem: {
-      title: "AI hype doesn't pay the bills",
+      title: "AI tools that never get used",
       description:
         "Many businesses know AI could help but aren't sure where to start, or have tried tools that sounded impressive and never fitted into daily work.",
     },
@@ -140,7 +140,7 @@ export const services: readonly ServicePageData[] = [
     seoDescription:
       "Custom ERP development by Codevera: inventory, sales, purchasing, HR, payroll and accounting modules in one system, with dashboards and mobile access.",
     problem: {
-      title: "Every department has its own version of the truth",
+      title: "Every department has different numbers",
       description:
         "When stock, sales, purchases and HR live in separate spreadsheets, numbers never match, reports take days and mistakes are expensive.",
     },
@@ -197,9 +197,9 @@ export const services: readonly ServicePageData[] = [
         "When your website, app and back-office tools can't share data, your team copies information by hand and customers see out-of-date details.",
     },
     solution: {
-      title: "Reliable connections between your systems",
+      title: "Your systems, sharing data on their own",
       description:
-        "We build well-documented, secure APIs and integrations so data moves automatically and reliably between the tools you use.",
+        "We build secure, documented APIs and integrations so your tools share data automatically, and nobody has to copy it by hand.",
     },
     included: ["Integration planning", "API design & documentation", "Development & testing", "Monitoring & maintenance"],
     features: ["REST & GraphQL APIs", "Payment, SMS & WhatsApp integrations", "Secure authentication", "Clear documentation for other developers"],
@@ -223,7 +223,7 @@ export const services: readonly ServicePageData[] = [
         "If users can't find what they need in seconds, they leave, and fixing a confusing design after development costs far more than getting it right first.",
     },
     solution: {
-      title: "Design first, build with confidence",
+      title: "Design it first, then build it",
       description:
         "We map user journeys, sketch wireframes and create clickable prototypes you can try and share before any code is written.",
     },

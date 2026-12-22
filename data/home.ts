@@ -13,49 +13,49 @@ export const homeServices: readonly HomeService[] = [
   {
     title: "Web Development",
     description:
-      "Responsive websites and web applications built for speed, accessibility, and maintainability.",
+      "Business websites, online stores and web apps that load fast and are easy for your team to update.",
     href: "/services/web-development",
   },
   {
     title: "Mobile App Development",
     description:
-      "Focused mobile experiences shaped around the product, its users, and their workflows.",
+      "Android and iOS apps, designed, built and published to the app stores for you.",
     href: "/services/mobile-app-development",
   },
   {
     title: "Custom Software",
     description:
-      "Purpose-built systems for business processes that off-the-shelf tools cannot serve well.",
+      "Software built around how your team works, replacing spreadsheets and tools that don't fit.",
     href: "/services/custom-software-development",
   },
   {
     title: "SaaS Development",
     description:
-      "Scalable product foundations for subscription platforms and evolving digital services.",
+      "Subscription products, from a first version you can sell to a platform with thousands of users.",
     href: "/services/saas-development",
   },
   {
     title: "AI Development",
     description:
-      "Practical AI features and automation designed around a defined business use case.",
+      "Chatbots, document reading and automation, each aimed at one clear job in your business.",
     href: "/services/ai-development",
   },
   {
     title: "ERP & CRM Development",
     description:
-      "Connected systems that organize operational and customer-facing workflows.",
+      "Systems for sales, stock, HR and accounts, so leads and numbers stop getting lost.",
     href: "/services/erp-development",
   },
   {
     title: "UI/UX Design",
     description:
-      "Clear product interfaces grounded in user needs, content hierarchy, and accessibility.",
+      "Screens your customers understand at a glance, tested as clickable prototypes before any code.",
     href: "/services/ui-ux-design",
   },
   {
     title: "Cloud & DevOps",
     description:
-      "Delivery and infrastructure practices that support reliable software releases.",
+      "Hosting, automatic deployments, backups and monitoring, so your app stays online.",
     href: "/services/cloud-devops",
   },
 ];
@@ -143,7 +143,7 @@ export const whyChooseUs = [
   {
     title: "Senior-led delivery",
     description:
-      "Experienced engineers plan the architecture and review every release, so quality does not depend on luck.",
+      "Experienced developers plan the system and check every release before it goes live.",
   },
   {
     title: "Transparent from day one",
@@ -151,14 +151,14 @@ export const whyChooseUs = [
       "Written scope, weekly demos, shared task boards, and honest updates. You always know what is done and what is next.",
   },
   {
-    title: "Built to scale and maintain",
+    title: "Code that's easy to build on",
     description:
-      "Clean, typed, documented code and automated deployments make future features cheaper, not harder.",
+      "Clean, documented code and automatic deployments, so adding features later stays quick and affordable.",
   },
   {
     title: "Business-first thinking",
     description:
-      "We suggest the simplest solution that reaches your goal, launching faster and spending your budget where it matters.",
+      "We suggest the simplest way to reach your goal, so you launch sooner and spend your budget where it counts.",
   },
 ] as const;
 

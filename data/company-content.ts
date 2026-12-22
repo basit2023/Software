@@ -84,27 +84,27 @@ export const processSteps = [
 export const technologyCategories = [
   {
     category: "Frontend",
-    description: "Fast, accessible, SEO-friendly interfaces for websites and web apps.",
+    description: "The screens your users see: fast, easy to use and friendly to search engines.",
     technologies: ["React", "Next.js", "TypeScript", "Vue.js", "Angular", "Tailwind CSS", "HTML5 / CSS3"],
   },
   {
     category: "Backend",
-    description: "Secure APIs, business logic, and integrations that scale with your users.",
+    description: "The server side: APIs, business rules and connections to your other systems.",
     technologies: ["Node.js", "NestJS", "Express", "Python", "Django", "FastAPI", "Laravel / PHP", ".NET", "GraphQL", "REST APIs"],
   },
   {
     category: "Mobile",
-    description: "Native-quality iOS and Android apps from one or two codebases.",
+    description: "Android and iOS apps, usually built from one shared codebase.",
     technologies: ["React Native", "Flutter", "Swift (iOS)", "Kotlin (Android)", "Expo", "Firebase"],
   },
   {
     category: "Databases",
-    description: "Reliable data storage, search, and caching chosen for each workload.",
+    description: "Where your data lives, picked to suit how your app uses it.",
     technologies: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Supabase", "Elasticsearch"],
   },
   {
     category: "Cloud & DevOps",
-    description: "Automated deployments, monitoring, and infrastructure you can trust.",
+    description: "Hosting, automatic deployments and monitoring that keep your app online.",
     technologies: ["AWS", "Google Cloud", "Microsoft Azure", "Vercel", "Docker", "Kubernetes", "GitHub Actions", "Terraform"],
   },
   {
@@ -119,7 +119,7 @@ export const technologyCategories = [
   },
   {
     category: "Design & Quality",
-    description: "Product design, testing, and delivery tooling behind every release.",
+    description: "The tools we use to design, test and manage every project.",
     technologies: ["Figma", "Jest", "Playwright", "Cypress", "Postman", "Jira", "Git / GitHub"],
   },
 ] as const satisfies readonly TechnologyCategory[];

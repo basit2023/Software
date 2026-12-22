@@ -28,7 +28,7 @@ export default function TechnologiesPage() {
           <SectionHeading
             description="Every project gets the stack that suits its goals, budget, and growth plans. Here is what our team works with."
             eyebrow="Our tech stack"
-            title="Grouped by the role each technology plays"
+            title="What we use, and what for"
           />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {technologyCategories.map((group) => (
@@ -49,15 +49,15 @@ export default function TechnologiesPage() {
       <Section spacing="lg" tone="muted">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <SectionHeading eyebrow="How we choose" title="What decides the right stack for you" />
+            <SectionHeading eyebrow="How we choose" title="How we pick the technology for your project" />
             <ul className="grid gap-4 sm:grid-cols-2" role="list">
               {[
-                "Fit for the product and its users",
-                "Security and data responsibilities",
-                "Maintainability and team capability",
-                "Integration and deployment constraints",
-                "Performance and accessibility needs",
-                "Long-term support and ownership",
+                "What your product and its users need",
+                "How sensitive your data is",
+                "How easy it is to maintain and hire for",
+                "What it has to connect to, and where it runs",
+                "How fast and accessible it needs to be",
+                "Who will look after it in the long run",
               ].map((criterion) => (
                 <li className="rounded-lg border border-ink-200 bg-white p-4 text-sm font-semibold text-ink-700" key={criterion}>
                   {criterion}
@@ -69,10 +69,10 @@ export default function TechnologiesPage() {
       </Section>
 
       <ContactCta
-        description="Describe the product, its users, integrations, and constraints. Technology recommendations can then be based on the work itself."
+        description="Tell us what you're building and who it's for. We'll suggest the right tools and explain why."
         secondaryHref="/services"
         secondaryLabel="Explore Services"
-        title="Choose technology after defining the problem"
+        title="Not sure which technology you need?"
       />
     </main>
   );

@@ -123,9 +123,9 @@ export function ArticlePageTemplate({ article, relatedArticles }: ArticlePageTem
               <Button href="/blog" size="lg" variant="inverseOutline">Explore More Articles</Button>
             </>
           }
-          description="Share the business goal, intended users, and constraints behind your idea. The next step is to define the right scope."
-          eyebrow="Need practical guidance?"
-          title="Discuss your software project"
+          description="Tell us what you want to build and who it's for. We'll help you plan the first version and send a free estimate."
+          eyebrow="Have a project in mind?"
+          title="Let's talk about your project"
         />
       </main>
     </>

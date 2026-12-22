@@ -72,7 +72,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         path="/contact"
         schemaTitle="Contact Our Software Development Team"
-        title="Start a practical conversation about your software needs"
+        title="Tell us about your project"
       />
 
       <Section spacing="lg">

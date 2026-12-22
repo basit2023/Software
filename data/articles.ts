@@ -62,7 +62,7 @@ export const articles: readonly Article[] = [
         items: [
           "Automatic lead capture, so nobody has to copy and paste leads.",
           "Lead distribution rules, so leads are shared fairly and contacted fast.",
-          "Follow-up reminders, the single biggest cause of lost deals is forgotten follow-ups.",
+          "Follow-up reminders, because forgotten follow-ups lose more deals than anything else.",
           "A clear pipeline that shows every deal and its stage at a glance.",
           "Manager dashboards to see workload and activity per agent.",
           "A mobile app for agents who work outside the office.",
