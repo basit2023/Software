@@ -20,12 +20,17 @@ function formValues(formData: FormData): Record<string, unknown> {
   );
 }
 
-function appearsAutomated(values: Record<string, unknown>): boolean {
-  if (typeof values.website === "string" && values.website.trim()) return true;
+/** Returns why a submission looks automated, or null when it looks human. */
+function automationReason(values: Record<string, unknown>): string | null {
+  if (typeof values.website === "string" && values.website.trim()) return "honeypot field filled";
 
+  // The browser records when the form was opened. A missing value (for
+  // example JavaScript disabled) is allowed; a sub-second fill is not.
   const startedAt = Number(values.startedAt);
-  const elapsed = Date.now() - startedAt;
-  return !Number.isFinite(startedAt) || elapsed < 1000 || elapsed > 12 * 60 * 60 * 1000;
+  if (Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < 1000) {
+    return "submitted less than a second after opening";
+  }
+  return null;
 }
 
 async function requesterIdentifier(kind: LeadKind): Promise<string> {
@@ -50,7 +55,9 @@ async function submitLead(
   const values = formValues(formData);
 
   // Return a neutral success response to bots without delivering or tracking PII.
-  if (appearsAutomated(values)) {
+  const botReason = automationReason(values);
+  if (botReason) {
+    console.warn(`[leads] ${kind} submission ignored as automated: ${botReason}`);
     return { status: "success", message: successMessage };
   }
 
@@ -88,12 +95,16 @@ async function submitLead(
 
   try {
     await deliverLead(lead);
+    console.info(`[leads] ${kind} lead ${lead.id} delivered`);
     return {
       status: "success",
       message: successMessage,
       submissionId: lead.id,
     };
   } catch (error) {
+    console.error(
+      `[leads] ${kind} lead ${lead.id} NOT delivered: ${error instanceof Error ? error.message : String(error)}`,
+    );
     if (error instanceof LeadStorageUnavailableError) {
       return {
         status: "error",

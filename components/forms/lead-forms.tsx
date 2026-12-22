@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent, ReactNode } from "react";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { submitContactLead, submitQuoteLead } from "@/app/actions/leads";
 import { Button } from "@/components/ui";
 import {
@@ -74,12 +74,13 @@ function SelectField({ id, label, options, error, required = false }: SelectFiel
   );
 }
 
-function SpamFields({ startedAt }: Readonly<{ startedAt: string }>) {
+function SpamFields() {
   return (
     <div aria-hidden="true" className="absolute -left-[10000px] top-auto size-px overflow-hidden">
       <label htmlFor="website">Leave this field empty</label>
       <input autoComplete="off" id="website" name="website" tabIndex={-1} type="text" />
-      <input name="startedAt" readOnly type="hidden" value={startedAt} />
+      {/* Filled in the browser on submit; see useLeadFormState. */}
+      <input defaultValue="" name="startedAt" type="hidden" />
     </div>
   );
 }
@@ -108,9 +109,15 @@ function useLeadFormState(
   action: typeof submitContactLead | typeof submitQuoteLead,
 ) {
   const [state, formAction, pending] = useActionState(action, initialState);
-  const [startedAt] = useState(() => Date.now().toString());
+  // When the visitor opened the form, measured in their browser. A value
+  // set during rendering would be the build time on these pre-built pages.
+  const openedAt = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
   const trackedSubmission = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (state.status !== "success") return;
@@ -129,10 +136,13 @@ function useLeadFormState(
     if (!event.currentTarget.checkValidity()) {
       event.preventDefault();
       event.currentTarget.reportValidity();
+      return;
     }
+    const field = event.currentTarget.elements.namedItem("startedAt");
+    if (field instanceof HTMLInputElement) field.value = String(openedAt.current);
   }
 
-  return { state, formAction, pending, startedAt, formRef, handleClientValidation };
+  return { state, formAction, pending, formRef, handleClientValidation };
 }
 
 function RequiredNote() {
@@ -148,7 +158,6 @@ export function ContactForm() {
     state,
     formAction,
     pending,
-    startedAt,
     formRef,
     handleClientValidation,
   } = useLeadFormState("contact", submitContactLead);
@@ -162,7 +171,7 @@ export function ContactForm() {
       onSubmit={handleClientValidation}
       ref={formRef}
     >
-      <SpamFields startedAt={startedAt} />
+      <SpamFields />
       <RequiredNote />
       <div className="grid gap-6 sm:grid-cols-2">
         <Field error={errors.name} id="name" label="Name" required>
@@ -194,7 +203,6 @@ export function QuoteForm() {
     state,
     formAction,
     pending,
-    startedAt,
     formRef,
     handleClientValidation,
   } = useLeadFormState("quote", submitQuoteLead);
@@ -208,7 +216,7 @@ export function QuoteForm() {
       onSubmit={handleClientValidation}
       ref={formRef}
     >
-      <SpamFields startedAt={startedAt} />
+      <SpamFields />
       <RequiredNote />
       <fieldset>
         <legend className="text-lg font-bold text-ink-950">Your details</legend>

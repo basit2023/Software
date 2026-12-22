@@ -157,7 +157,9 @@ async function deliverByEmail(lead: LeadRecord): Promise<boolean> {
   });
 
   if (!response.ok) {
-    throw new Error("Email delivery rejected the lead.");
+    // Resend explains the problem in the body, e.g. an unverified domain.
+    const detail = (await response.text().catch(() => "")).slice(0, 300);
+    throw new Error(`Resend rejected the email (HTTP ${response.status}): ${detail}`);
   }
 
   return true;
@@ -182,7 +184,10 @@ export async function deliverLead(lead: LeadRecord): Promise<void> {
     (emailed.status === "fulfilled" && emailed.value);
 
   if (!delivered) {
-    throw new Error("No delivery channel accepted the lead.");
+    const reasons = [stored, emailed]
+      .filter((result): result is PromiseRejectedResult => result.status === "rejected")
+      .map((result) => (result.reason instanceof Error ? result.reason.message : String(result.reason)));
+    throw new Error(`No delivery channel accepted the lead. ${reasons.join(" | ")}`);
   }
 
   // Notification and CRM delivery are optional extension points.
