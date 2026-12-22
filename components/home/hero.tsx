@@ -21,13 +21,13 @@ export function Hero() {
               Taking on new projects this month
             </p>
             <h1 className="mt-6 text-balance font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] text-ink-950 sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
-              We build software your customers{" "}
+              Custom software development your customers{" "}
               <span className="text-brand-600">actually enjoy</span> using.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-ink-600">
-              {companyConfig.name} is a small, senior software studio. We design and
-              develop websites, web apps, mobile apps and custom business software,
-              from the first sketch to launch and beyond.
+              {companyConfig.name} is a custom software development company for startups
+              and growing businesses. Outsource your website, web app, mobile app or
+              business software to one senior team, from the first sketch to launch and beyond.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Button conversionEvent="start_project_click" href="/quote" size="lg">

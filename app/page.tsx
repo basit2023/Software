@@ -18,17 +18,19 @@ import { companyConfig } from "@/config/company";
 import { testimonials } from "@/data/home";
 import { createPageMetadata } from "@/lib/page-metadata";
 
+const homeTitle = `Custom Software Development Company | ${companyConfig.name}`;
+
 const homeMetadata = createPageMetadata({
-  title: `${companyConfig.name} | ${companyConfig.tagline}`,
+  title: homeTitle,
   description:
-    "Codevera is a software house building custom software, websites, mobile apps, SaaS, AI, ERP and CRM solutions. Get a free consultation and project quote.",
+    "Codevera is a custom software development company for startups and growing businesses. Outsource web apps, mobile apps, SaaS, AI and CRM projects to one team. Free quote.",
   path: "/",
 });
 
 // The home page uses the full brand title, without the "| Codevera" suffix.
 export const metadata: Metadata = {
   ...homeMetadata,
-  title: { absolute: `${companyConfig.name} | ${companyConfig.tagline}` },
+  title: { absolute: homeTitle },
 };
 
 export default function Home() {

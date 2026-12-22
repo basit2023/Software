@@ -8,7 +8,7 @@ export const services: readonly ServicePageData[] = [
     summary:
       "Fast, mobile-friendly websites and web applications that turn visitors into customers and are easy for your team to update.",
     seoDescription:
-      "Website and web application development by Codevera: fast, mobile-friendly, SEO-ready sites, portals and dashboards built with React, Next.js, Laravel and WordPress.",
+      "Web application development services and ecommerce development by Codevera: fast, SEO-ready websites, online stores, portals and dashboards built with React, Next.js, Laravel and WordPress.",
     problem: {
       title: "A good-looking website isn't enough",
       description:
@@ -30,11 +30,12 @@ export const services: readonly ServicePageData[] = [
   {
     slug: "mobile-app-development",
     name: "Mobile App Development",
+    seoTitle: "Mobile App Development Services for Android & iOS",
     eyebrow: "Android & iOS apps",
     summary:
-      "Android and iOS apps your customers and staff enjoy using, from the first design to publishing on the App Store and Google Play.",
+      "Mobile app development services for Android and iOS: apps your customers and staff enjoy using, from the first design to publishing on the App Store and Google Play.",
     seoDescription:
-      "Mobile app development for Android and iOS by Codevera: Flutter and React Native apps, app design, backend APIs, testing and App Store / Google Play publishing.",
+      "Mobile app development services for Android and iOS: Flutter and React Native apps, app design, backend APIs, testing and App Store / Google Play publishing. Free quote.",
     problem: {
       title: "Users delete apps that frustrate them",
       description:
@@ -50,17 +51,19 @@ export const services: readonly ServicePageData[] = [
     technologies: ["Flutter", "React Native", "Swift & Kotlin", "Firebase & REST APIs"],
     faqs: [
       { question: "Do I need separate apps for Android and iOS?", answer: "Usually not. With Flutter or React Native we build one codebase for both, which saves time and money. Native apps are better only for some device-heavy features." },
+      { question: "How long does it take to build an app?", answer: "A first version of a mobile app usually takes 6–12 weeks, depending on the number of screens, features and integrations. Simple apps can be faster; larger apps are released in phases. You get a timeline with milestones before work starts." },
       { question: "Do you publish the app to the stores?", answer: "Yes. We prepare the store listings, handle submission to Google Play and the App Store, and fix anything the reviewers ask for." },
     ],
   },
   {
     slug: "custom-software-development",
     name: "Custom Software Development",
+    seoTitle: "Custom Software Development Services",
     eyebrow: "Software built for your business",
     summary:
       "Business software built around how your team actually works, replacing spreadsheets, paperwork and tools that don't quite fit.",
     seoDescription:
-      "Custom software development by Codevera: business systems, portals, dashboards and automation built around your workflows, with web and mobile access.",
+      "Custom software development company building business systems, portals, dashboards and automation around your workflows. Bespoke software with web and mobile access.",
     problem: {
       title: "Off-the-shelf tools force you to work their way",
       description:
@@ -75,18 +78,19 @@ export const services: readonly ServicePageData[] = [
     features: ["Role-based access", "Automated tasks & notifications", "Dashboards & reports", "Integrations with tools you already use"],
     technologies: ["Laravel / Node.js / Python backends", "React web apps", "Flutter mobile apps", "MySQL & PostgreSQL"],
     faqs: [
-      { question: "Is custom software expensive?", answer: "It costs more up front than a subscription tool, but there are no per-user fees and it fits your process exactly. We often start with a smaller first version to control cost." },
+      { question: "How much does custom software development cost?", answer: "It costs more up front than a subscription tool, but there are no per-user fees and it fits your process exactly. The price depends on the number of features, users and integrations. We often start with a smaller first version to control cost, and the estimate is free." },
       { question: "Can you connect it with our existing tools?", answer: "Usually, yes. We can integrate with accounting software, payment gateways, email, SMS, WhatsApp and most tools that offer an API." },
     ],
   },
   {
     slug: "saas-development",
     name: "SaaS Development",
+    seoTitle: "SaaS Development Company & MVP Development Services",
     eyebrow: "Software as a service",
     summary:
-      "Subscription software products, from a lean first version (MVP) to a platform ready for thousands of customers.",
+      "We're a SaaS development company that takes subscription products from a lean first version (MVP) to a platform ready for thousands of customers.",
     seoDescription:
-      "SaaS development by Codevera: MVPs, multi-tenant platforms, subscriptions and billing, user management, dashboards and scalable cloud hosting.",
+      "SaaS development company offering MVP development services, multi-tenant platforms, subscriptions and billing, user management, dashboards and scalable cloud hosting.",
     problem: {
       title: "Most SaaS ideas spend too long before launch",
       description:
@@ -101,6 +105,7 @@ export const services: readonly ServicePageData[] = [
     features: ["Sign-up, teams & permissions", "Subscriptions & payments (Stripe and others)", "Admin dashboard & analytics", "Scales as you grow"],
     technologies: ["Next.js & React", "Node.js / Laravel", "PostgreSQL", "AWS / Vercel & Stripe"],
     faqs: [
+      { question: "Do you offer MVP development services?", answer: "Yes. Most of our SaaS work starts as an MVP: the smallest version of your product that real customers can sign up for and pay for. We help you decide what goes into it, build it, and keep improving it after launch." },
       { question: "How fast can an MVP be ready?", answer: "A focused MVP typically takes 6–12 weeks, depending on features. We help you cut scope to what you need to start getting paying customers." },
       { question: "Can it handle many customers later?", answer: "Yes. We build multi-tenant foundations and cloud hosting that can grow with you, without over-spending on infrastructure on day one." },
     ],
@@ -108,11 +113,12 @@ export const services: readonly ServicePageData[] = [
   {
     slug: "ai-development",
     name: "AI Development",
+    seoTitle: "AI Development Services: Chatbots & Automation",
     eyebrow: "Practical AI for business",
     summary:
-      "Practical AI features such as chatbots, document processing, smart search and automation that save your team real time.",
+      "AI development services for real business tasks: chatbots, document processing, smart search and automation that save your team real time.",
     seoDescription:
-      "AI development by Codevera: AI chatbots, document and data extraction, smart search, content generation and workflow automation using OpenAI, Claude and Gemini.",
+      "AI development services: AI chatbots, document and data extraction, smart search and workflow automation built with OpenAI, Claude and Gemini, and added to your existing systems.",
     problem: {
       title: "AI tools that never get used",
       description:
@@ -134,6 +140,7 @@ export const services: readonly ServicePageData[] = [
   {
     slug: "erp-development",
     name: "ERP Development",
+    seoTitle: "Custom ERP Software Development Services",
     eyebrow: "Run your whole business in one place",
     summary:
       "ERP systems that connect inventory, sales, purchasing, HR and accounts, so everyone works from the same numbers.",
@@ -160,11 +167,12 @@ export const services: readonly ServicePageData[] = [
   {
     slug: "crm-development",
     name: "CRM Development",
+    seoTitle: "Custom CRM Development for Sales Teams",
     eyebrow: "Sales & customer management",
     summary:
       "CRMs that capture every lead automatically, share them with your sales team and make sure nobody forgets a follow-up.",
     seoDescription:
-      "Custom CRM development by Codevera: automatic lead capture, lead distribution, follow-up reminders, bookings, sales pipeline, reports and a mobile app for agents.",
+      "Custom CRM development, including real estate software: automatic lead capture, lead distribution, follow-up reminders, bookings, sales pipeline, reports and an agent mobile app.",
     problem: {
       title: "Leads slip through the cracks",
       description:
@@ -186,6 +194,7 @@ export const services: readonly ServicePageData[] = [
   {
     slug: "api-development",
     name: "API Development",
+    seoTitle: "API Development & Integration Services",
     eyebrow: "Integrations & backends",
     summary:
       "Secure APIs and integrations that connect your apps, website, payment gateways and third-party tools.",
@@ -212,11 +221,12 @@ export const services: readonly ServicePageData[] = [
   {
     slug: "ui-ux-design",
     name: "UI/UX Design",
+    seoTitle: "UI/UX Design Services for Apps & Websites",
     eyebrow: "Product & interface design",
     summary:
       "Clear, attractive designs for websites, apps and dashboards, tested with clickable prototypes before development starts.",
     seoDescription:
-      "UI/UX design by Codevera: user research, wireframes, clickable Figma prototypes and polished interfaces for websites, mobile apps and business software.",
+      "UI/UX design services: user research, wireframes, clickable Figma prototypes and polished interfaces for websites, mobile apps and business software.",
     problem: {
       title: "Confusing screens cost you customers",
       description:
@@ -238,11 +248,12 @@ export const services: readonly ServicePageData[] = [
   {
     slug: "cloud-devops",
     name: "Cloud & DevOps",
+    seoTitle: "Cloud, DevOps & Software Maintenance Services",
     eyebrow: "Hosting, deployment & monitoring",
     summary:
       "Reliable hosting, automatic deployments and monitoring, so your software stays fast, secure and online.",
     seoDescription:
-      "Cloud and DevOps services by Codevera: AWS, Google Cloud and Azure hosting, CI/CD pipelines, Docker, backups, monitoring and server security.",
+      "Cloud, DevOps and software maintenance and support services: AWS, Google Cloud and Azure hosting, CI/CD, backups, monitoring, security updates and bug fixes.",
     problem: {
       title: "Downtime and risky releases",
       description:
@@ -257,6 +268,7 @@ export const services: readonly ServicePageData[] = [
     features: ["Separate test and live environments", "One-click, repeatable releases", "Daily backups", "Uptime and error alerts"],
     technologies: ["AWS, Google Cloud & Azure", "Docker & Kubernetes", "GitHub Actions", "Vercel & DigitalOcean"],
     faqs: [
+      { question: "Do you offer software maintenance and support services?", answer: "Yes. Our monthly maintenance and support plans cover bug fixes, security updates, backups, monitoring and small improvements, for software we built and for apps built by someone else." },
       { question: "Which cloud provider should we use?", answer: "It depends on your app, budget and location. Many projects run well and affordably on Vercel or DigitalOcean; larger systems often suit AWS or Google Cloud." },
       { question: "Can you take over hosting for an existing app?", answer: "Yes. We review your current setup, migrate it safely if needed, and add backups and monitoring." },
     ],

@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const title =
     slug === webDevelopmentPage.service.slug
       ? webDevelopmentPage.metaTitle
-      : `${service.name} Services`;
+      : service.seoTitle ?? `${service.name} Services`;
 
   return createPageMetadata({
     title,

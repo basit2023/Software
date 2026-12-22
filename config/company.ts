@@ -35,18 +35,32 @@ function normalizeSiteUrl(value: string | null): string | null {
 }
 
 const whatsappNumber = optionalValue(process.env.COMPANY_WHATSAPP_NUMBER);
+const companyName = optionalValue(process.env.COMPANY_NAME) ?? "Codevera";
+
+/** Drops a leading "Codevera |" so titles don't repeat the brand name. */
+function taglineWithoutName(value: string | null): string | null {
+  if (!value) return null;
+  const prefix = new RegExp(`^${companyName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[|:\\-–—]\\s*`, "i");
+  return optionalValue(value.replace(prefix, ""));
+}
+
+/** Turns a bare number such as "12" into "within 12 hours". */
+function responseTimeText(value: string | null): string | null {
+  if (!value) return null;
+  return /^\d+$/.test(value) ? `within ${value} hours` : value;
+}
 
 export const companyConfig = {
-  name: optionalValue(process.env.COMPANY_NAME) ?? "Codevera",
+  name: companyName,
   tagline:
-    optionalValue(process.env.COMPANY_TAGLINE) ??
+    taglineWithoutName(optionalValue(process.env.COMPANY_TAGLINE)) ??
     "Custom Software, Web & Mobile App Development",
   description:
     optionalValue(process.env.COMPANY_DESCRIPTION) ??
     "Codevera is a software development company building custom web applications, mobile apps, SaaS products, AI solutions, and business systems for startups and growing businesses worldwide.",
   /** Promise shown next to contact actions. Keep it to what the team can honour. */
   responseTime:
-    optionalValue(process.env.COMPANY_RESPONSE_TIME) ?? "within 24 hours",
+    responseTimeText(optionalValue(process.env.COMPANY_RESPONSE_TIME)) ?? "within 24 hours",
   mission: optionalValue(process.env.COMPANY_MISSION),
   siteUrl: normalizeSiteUrl(configuredSiteUrl),
   contact: {

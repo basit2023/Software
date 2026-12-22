@@ -6,6 +6,8 @@ export type ServiceFAQ = Readonly<{
 export type ServicePageData = Readonly<{
   slug: string;
   name: string;
+  /** Page title for Google, without the "| Codevera" suffix. */
+  seoTitle?: string;
   eyebrow: string;
   summary: string;
   seoDescription: string;

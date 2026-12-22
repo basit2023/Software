@@ -19,6 +19,7 @@ export const footerServices = [
 export const footerCompanyLinks = [
   { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Hire Developers", href: "/hire-developers" },
   { label: "Process", href: "/process" },
   { label: "Careers", href: "/careers" },
   { label: "Blog", href: "/blog" },

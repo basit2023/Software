@@ -70,6 +70,7 @@ export const servicesNavigation: NavigationGroup = {
 export const primaryNavigation = [
   { label: "Home", href: "/" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Hire Developers", href: "/hire-developers" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },

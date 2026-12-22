@@ -12,6 +12,7 @@ const publicStaticPaths = [
   "/portfolio",
   "/process",
   "/technologies",
+  "/hire-developers",
   "/careers",
   "/contact",
   "/quote",
@@ -35,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   function priorityFor(path: string): number {
     if (path === "/") return 1;
-    if (["/services", "/quote", "/contact", "/portfolio"].includes(path)) return 0.9;
+    if (["/services", "/quote", "/contact", "/portfolio", "/hire-developers"].includes(path)) return 0.9;
     if (path.startsWith("/services/")) return 0.8;
     return 0.6;
   }

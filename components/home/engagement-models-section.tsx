@@ -46,7 +46,7 @@ export function EngagementModelsSection() {
                 <Button
                   className="mt-8"
                   conversionEvent="request_quote_click"
-                  href="/quote"
+                  href={model.href}
                   variant={featured ? "primary" : "outline"}
                 >
                   {model.cta}

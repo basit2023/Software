@@ -10,11 +10,11 @@ if (!service) {
 export const webDevelopmentPage: CompleteServicePageData = {
   service,
   h1: "Websites and web apps that bring you customers",
-  metaTitle: "Website & Web App Development Company",
+  metaTitle: "Web Application Development Services & Websites",
   canonicalPath: "/services/web-development",
   introduction: [
     "For many customers, your website is the first thing they see of your business. It needs to load fast, look professional on every phone, explain clearly what you offer and make it easy to get in touch or buy.",
-    "We build everything from business websites and online stores to portals, dashboards and full web applications. Every project is designed around your customers, built for speed and search, and handed over so your team can update it without calling a developer.",
+    "Our web application development services cover everything from business websites and online stores to portals, dashboards and full web applications. Every project is designed around your customers, built for speed and search, and handed over so your team can update it without calling a developer.",
   ],
   problems: [
     {
@@ -47,7 +47,7 @@ export const webDevelopmentPage: CompleteServicePageData = {
     {
       title: "eCommerce stores",
       description:
-        "Online shops with product catalogues, cart, checkout and payment gateways, on WooCommerce, Shopify or custom builds.",
+        "Ecommerce development for online shops: product catalogues, cart, checkout and payment gateways, on WooCommerce, Shopify or custom builds.",
     },
     {
       title: "Web applications",

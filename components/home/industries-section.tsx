@@ -7,9 +7,9 @@ export function IndustriesSection() {
     <Section id="industries" tone="muted">
       <Container>
         <SectionHeading
-          description="We learn your business first, then build software around how your team and customers actually work."
+          description="Healthcare, fintech, real estate, logistics, education and more. We learn your business first, then build software around how your team and customers actually work."
           eyebrow="Industries"
-          title="Solutions for the industries we serve"
+          title="Software development for your industry"
         />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
           {industries.map((industry) => (

@@ -10,6 +10,89 @@ const review = { reviewedBy: "Codevera Team", reviewedAt: "2026-12-17" } as cons
 
 export const articles: readonly Article[] = [
   {
+    title: "How to Outsource Software Development: In-House vs Outsourced",
+    slug: "how-to-outsource-software-development",
+    status: "published",
+    author: team,
+    review: { reviewedBy: "Codevera Team", reviewedAt: "2026-12-22" },
+    publishedAt: "2026-12-22",
+    updatedAt: null,
+    featuredImage: {
+      src: "/images/photos/developers-at-work.jpg",
+      alt: "Developers working together at their laptops",
+      width: 1600,
+      height: 1067,
+    },
+    excerpt:
+      "Should you hire your own developers or outsource the work? A practical comparison, and a step-by-step guide to outsourcing software development without the usual problems.",
+    introduction: [
+      "Most businesses that need software face the same choice: build an in-house team, or outsource the work to a development company. Both can work well. Both can go badly wrong.",
+      "Here is how we'd compare in-house vs outsourced development, and how to outsource software development so you get working software, on time, that you fully own.",
+    ],
+    content: [
+      { type: "heading", level: 2, id: "in-house-vs-outsourced", text: "In-house vs outsourced development" },
+      {
+        type: "paragraph",
+        text: "An in-house team makes sense when software is your core product and you need people working on it every day for years. Outsourcing makes sense when you need to launch faster, need skills you don't have, or can't justify the cost of hiring a full team.",
+      },
+      {
+        type: "list",
+        items: [
+          "Cost: in-house means salaries, benefits, equipment and recruiting fees. Outsourcing means you pay for the work, and offshore teams usually cost less than local hires.",
+          "Speed: hiring a good developer can take months. An outsourced team can usually start within days or weeks.",
+          "Skills: one in-house developer rarely covers design, frontend, backend, mobile and testing. A development company brings all of them.",
+          "Control: an in-house team sits next to you. With outsourcing, control comes from a written scope, weekly demos and a shared task board.",
+          "Long term: in-house knowledge stays in the company. With outsourcing, insist on documentation and full access to the code so you're never dependent on one vendor.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "A common middle path",
+        text: "Many companies keep one technical person in-house and outsource the rest, or start with an outsourced team and hire in-house once the product is proven. You can also hire dedicated developers who work only on your product, inside your own tools.",
+      },
+      { type: "heading", level: 2, id: "how-to-outsource", text: "How to outsource software development, step by step" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Write down the problem, not just the features: who will use the software, what they need to do, and how you'll know it's working.",
+          "Separate must-haves from nice-to-haves, so the first version stays small and affordable.",
+          "Shortlist two or three companies that have built something similar, and ask to see or hear about that work.",
+          "Compare written proposals, not just prices. Check each one includes design, testing, launch and support.",
+          "Agree how you'll see progress: weekly demos, a shared task board and one point of contact.",
+          "Make sure the contract says you own the code, designs and accounts, and sign an NDA if your idea is sensitive.",
+          "Start with a small first milestone. It's the cheapest way to find out how well you work together.",
+        ],
+      },
+      { type: "heading", level: 2, id: "offshore-tips", text: "Making offshore development work" },
+      {
+        type: "list",
+        items: [
+          "Agree a few overlapping working hours every day for calls and quick questions.",
+          "Keep decisions in writing, in the task board or a shared document, not only in calls.",
+          "Ask for access to the code repository and hosting from day one.",
+          "Judge progress by working software you can click through, not by status reports.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Outsourcing goes wrong when the scope is vague and progress is invisible. Fix those two things and it becomes one of the fastest, most cost-effective ways to get good software built.",
+      },
+    ],
+    categories: ["Planning"],
+    tags: ["Software outsourcing", "Offshore development", "Hiring"],
+    relatedServices: [
+      { name: "Web Development", href: "/services/web-development" },
+      { name: "Custom Software Development", href: "/services/custom-software-development" },
+    ],
+    relatedArticleSlugs: ["how-to-choose-a-software-development-company", "what-affects-the-cost-of-a-website-or-app"],
+    seo: {
+      title: "How to Outsource Software Development (In-House vs Outsourced)",
+      description:
+        "In-house vs outsourced development compared on cost, speed, skills and control, plus a step-by-step guide to outsourcing software development to an offshore team.",
+    },
+  },
+  {
     title: "Custom CRM vs Ready-Made CRM: Which Is Right for Your Sales Team?",
     slug: "custom-crm-vs-ready-made-crm",
     status: "published",
@@ -88,7 +171,7 @@ export const articles: readonly Article[] = [
     },
   },
   {
-    title: "What Affects the Cost of a Website or App?",
+    title: "How Much Does Custom Software Development Cost? What Affects the Price",
     slug: "what-affects-the-cost-of-a-website-or-app",
     status: "published",
     author: team,
@@ -104,7 +187,7 @@ export const articles: readonly Article[] = [
     excerpt:
       "Two projects that sound the same can have very different prices. These are the factors that actually drive the cost of a website, web app or mobile app.",
     introduction: [
-      "\"How much does a website cost?\" is the question we hear most. The honest answer is that it depends, so here is exactly what it depends on, to help you plan your budget and compare quotes fairly.",
+      "\"How much does custom software development cost?\" is the question we hear most, whether it's for a website, a mobile app or a business system. The honest answer is that it depends, so here is exactly what it depends on, to help you plan your budget and compare quotes fairly.",
     ],
     content: [
       { type: "heading", level: 2, id: "main-factors", text: "The main cost factors" },
@@ -159,9 +242,9 @@ export const articles: readonly Article[] = [
     ],
     relatedArticleSlugs: ["how-to-choose-a-software-development-company", "custom-crm-vs-ready-made-crm"],
     seo: {
-      title: "What Affects the Cost of a Website or App? A Plain Guide",
+      title: "How Much Does Custom Software Development Cost?",
       description:
-        "The real factors behind website and app development costs: features, design, platforms, integrations, hidden costs and how to keep your budget under control.",
+        "How much custom software, website and app development costs, and why: features, design, platforms, integrations, hidden costs and how to keep your budget under control.",
     },
   },
   {
@@ -221,7 +304,7 @@ export const articles: readonly Article[] = [
       { name: "Custom Software Development", href: "/services/custom-software-development" },
       { name: "Web Development", href: "/services/web-development" },
     ],
-    relatedArticleSlugs: ["what-affects-the-cost-of-a-website-or-app", "custom-crm-vs-ready-made-crm"],
+    relatedArticleSlugs: ["how-to-outsource-software-development", "what-affects-the-cost-of-a-website-or-app"],
     seo: {
       title: "How to Choose a Software Development Company: 8 Questions",
       description:

@@ -1,3 +1,5 @@
+import { companyConfig } from "@/config/company";
+
 export type HomeService = Readonly<{
   title: string;
   description: string;
@@ -75,7 +77,7 @@ export const homeTechnologies: readonly HomeTechnology[] = [
 
 /** Concrete commitments shown under the hero. Only publish what the team honours. */
 export const commitments = [
-  { value: "24h", label: "Reply to every enquiry" },
+  { value: `${companyConfig.responseTime.match(/\d+/)?.[0] ?? "24"}h`, label: "Reply to every enquiry" },
   { value: "Free", label: "Consultation & estimate" },
   { value: "100%", label: "Source code ownership" },
   { value: "Weekly", label: "Demos & progress updates" },
@@ -91,6 +93,7 @@ export const engagementModels = [
       "Free support period after launch",
     ],
     cta: "Get a fixed quote",
+    href: "/quote",
   },
   {
     title: "Dedicated Team",
@@ -101,6 +104,7 @@ export const engagementModels = [
       "Works in your tools, sprints, and timezone overlap",
     ],
     cta: "Build my team",
+    href: "/hire-developers",
     featured: true,
   },
   {
@@ -112,6 +116,7 @@ export const engagementModels = [
       "Hourly or monthly engagement, no long lock-in",
     ],
     cta: "Hire developers",
+    href: "/hire-developers",
   },
 ] as const;
 
@@ -200,14 +205,14 @@ export const frequentlyAskedQuestions = [
       "It depends on features, integrations, and design. A business website usually costs far less than a custom web or mobile app. Share your idea and we will send a free, itemised estimate, usually with a few options to fit your budget.",
   },
   {
-    question: "How long does a typical project take?",
+    question: "How long does it take to build an app or website?",
     answer:
       "A business website often takes 2–4 weeks, an MVP web or mobile app 6–12 weeks, and larger platforms are delivered in phases. You get a timeline with milestones before work begins.",
   },
   {
     question: "Do you work with international clients?",
     answer:
-      "Yes. We work remotely with clients across different countries and timezones, with regular calls, shared task boards, and weekly demos so you stay in control.",
+      "Yes. As an offshore software development company we work remotely with clients across timezones, whether you're in the USA, UK, UAE, Saudi Arabia, Canada, Australia or Europe. We agree overlapping working hours, hold regular calls and show you a demo every week, so outsourcing feels like working with your own team.",
   },
   {
     question: "Will I own the source code?",
@@ -232,6 +237,6 @@ export const frequentlyAskedQuestions = [
   {
     question: "What happens after launch?",
     answer:
-      "We don't disappear. Every project includes a support period, and we offer monthly maintenance plans for updates, backups, security and new features.",
+      "We don't disappear. Every project includes a support period, and our software maintenance and support services cover updates, backups, security and new features every month.",
   },
 ] as const;
