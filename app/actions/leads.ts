@@ -3,7 +3,6 @@
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { deliverLead, LeadStorageUnavailableError } from "@/lib/leads/delivery";
-import { HONEYPOT_FIELD } from "@/lib/leads/honeypot";
 import { rateLimitLeadSubmission } from "@/lib/leads/rate-limit";
 import {
   validateContactLead,
@@ -23,8 +22,7 @@ function formValues(formData: FormData): Record<string, unknown> {
 
 /** Returns why a submission looks automated, or null when it looks human. */
 function automationReason(values: Record<string, unknown>): string | null {
-  const trap = values[HONEYPOT_FIELD];
-  if (typeof trap === "string" && trap.trim()) return "honeypot field filled";
+  if (typeof values.website === "string" && values.website.trim()) return "honeypot field filled";
 
   // The browser records when the form was opened. A missing value (for
   // example JavaScript disabled) is allowed; a sub-second fill is not.

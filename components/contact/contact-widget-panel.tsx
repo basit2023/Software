@@ -6,7 +6,6 @@ import { type FormEvent, useActionState, useEffect, useId, useRef, useState } fr
 import { submitQuickLead } from "@/app/actions/leads";
 import { answer, type BotReply, type ChatLink, expandSuggestion, greeting } from "@/lib/chatbot";
 import { trackConversion } from "@/lib/client-analytics";
-import { HONEYPOT_FIELD } from "@/lib/leads/honeypot";
 import { cn } from "@/lib/utils";
 import { withWhatsappMessage } from "@/lib/whatsapp";
 import type { LeadFormState } from "@/types/leads";
@@ -333,7 +332,7 @@ export function ContactWidgetPanel({
                     ref={formRef}
                   >
                     <div aria-hidden="true" className="absolute -left-[10000px] top-auto size-px overflow-hidden">
-                      <input autoComplete="off" data-1p-ignore data-lpignore="true" name={HONEYPOT_FIELD} tabIndex={-1} type="text" />
+                      <input autoComplete="off" name="website" tabIndex={-1} type="text" />
                     </div>
                     <input name="startedAt" type="hidden" value={startedAt} />
                     <input name="page" type="hidden" value={pathname} />
